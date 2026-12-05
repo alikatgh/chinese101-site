@@ -1,0 +1,24 @@
+/* Chinese 101 site chrome, shared by every page (Dec 2026):
+   1. the misty river-and-mountains photo, faint at the left and right edges behind a clean centre column;
+   2. a deep-ink top bar. */
+html{background:#fcfbf8}
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(252,251,248,.30) 0,rgba(252,251,248,.62) calc(50% - 760px),rgba(252,251,248,.96) calc(50% - 560px),rgba(252,251,248,.97) 50%,rgba(252,251,248,.96) calc(50% + 560px),rgba(252,251,248,.62) calc(50% + 760px),rgba(252,251,248,.30) 100%),
+    url(/assets/photos/river-morning.webp) center 45%/cover no-repeat}
+@media (max-width:1180px){html::before{background:
+    linear-gradient(90deg,rgba(252,251,248,.55) 0,rgba(252,251,248,.95) 22%,rgba(252,251,248,.96) 50%,rgba(252,251,248,.95) 78%,rgba(252,251,248,.55) 100%),
+    url(/assets/photos/river-morning.webp) center 45%/cover no-repeat}}
+@media (max-width:640px){html::before{background:
+    linear-gradient(90deg,rgba(252,251,248,.74) 0,rgba(252,251,248,.93) 16%,rgba(252,251,248,.95) 50%,rgba(252,251,248,.93) 84%,rgba(252,251,248,.74) 100%),
+    url(/assets/photos/river-morning-960.webp) 42% 40%/cover no-repeat}}
+body{background:transparent!important}
+
+/* Deep-ink top bar on older page templates (editorial, legal, Vietnamese). The new template styles .top itself. */
+:root{--bar:#221d18;--bar-text:#f3eee5;--bar-muted:#cfc5b5;--bar-accent:#f08b62}
+.site-header,body>nav:first-of-type,body>header:first-of-type:not(.top){background:var(--bar);color:var(--bar-text);box-shadow:0 0 0 100vmax var(--bar);clip-path:inset(-200px -100vmax 0 -100vmax);position:relative;z-index:2}
+.site-header a,.site-header span,body>nav:first-of-type a,body>header:first-of-type:not(.top) a{color:var(--bar-text)!important}
+.site-header nav a,.site-header .language-switch a,body>nav:first-of-type a,body>header:first-of-type:not(.top) nav a{color:var(--bar-muted)!important}
+.site-header a:hover,body>nav:first-of-type a:hover,body>header:first-of-type:not(.top) a:hover{color:var(--bar-accent)!important}
+.site-header [aria-current=true],body>nav:first-of-type [aria-current=true],body>header:first-of-type:not(.top) [aria-current=true]{color:#fff!important;text-decoration-color:var(--bar-accent)}
+.site-header a:focus-visible,body>nav:first-of-type a:focus-visible,body>header:first-of-type:not(.top) a:focus-visible{outline:3px solid var(--bar-accent);outline-offset:3px}
