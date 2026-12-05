@@ -3,7 +3,7 @@
   const key = 'chinese101.language';
   const match = location.pathname.match(/^\/(es|vi)(?:\/|$)/);
   const language = match ? match[1] : 'en';
-  const vietnamesePaths = new Set(['/', '/learn/', '/support/', '/privacy/', '/terms/']);
+  const vietnamesePaths = new Set(['/', '/learn/', '/beta/', '/support/', '/privacy/', '/terms/']);
   // Explicit translated URLs take precedence over a previously saved choice.
   if (!match) {
     try {
