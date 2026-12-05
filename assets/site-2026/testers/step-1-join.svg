@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" width="360" height="280" role="img"><title>Google Groups: Join group</title>
+<defs><clipPath id="s"><rect x="70" y="24" width="220" height="300" rx="22"/></clipPath></defs>
+<rect width="360" height="280" rx="18" fill="#f4f1ea"/>
+<path d="M30 30h300v220H30z" fill="none" stroke="#b4301a" stroke-opacity=".18"/><path d="M180 30v220M30 140h300" stroke="#b4301a" stroke-opacity=".12"/>
+<rect x="62" y="16" width="236" height="316" rx="30" fill="#16130f"/>
+<g clip-path="url(#s)" font-family="Inter, Roboto, Arial, sans-serif" fill="#202124"><rect x="70" y="24" width="220" height="300" fill="#fff"/>
+<text x="86" y="46" font-size="10" font-weight="700">9:41</text><text x="86" y="74" font-size="15" fill="#5f6368">Google Groups</text><path d="M70 92h220" stroke="#dadce0"/><text x="86" y="124" font-size="17" font-weight="700">Chinese 101</text><text x="86" y="144" font-size="13" fill="#5f6368">Android Testers</text><rect x="86" y="164" width="124" height="36" rx="18" fill="#1a73e8"/><text x="148" y="187" font-size="14" font-weight="600" fill="#fff" text-anchor="middle">Join group</text><rect x="80" y="158" width="136" height="48" rx="24" fill="none" stroke="#b4301a" stroke-width="3"/><text x="86" y="236" font-size="11" fill="#5f6368">Use the Google account</text><text x="86" y="252" font-size="11" fill="#5f6368">you use in the Play Store</text></g></svg>
