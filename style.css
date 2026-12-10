@@ -146,3 +146,14 @@ body:not(.marketing)>main,body:not(.marketing)>nav,body:not(.marketing)>footer{m
 .language-switch{display:flex;gap:12px;align-items:center;font:13px/1.5 system-ui;padding:8px 0}.language-switch a{white-space:nowrap}.language-switch [aria-current=true]{color:var(--ink);font-weight:750;text-decoration-thickness:2px}
 body>nav{flex-wrap:wrap;gap:12px}body>nav>.language-switch{margin-left:auto}
 @media(max-width:800px){.site-header>.language-switch{margin-left:auto}.site-header nav{order:3;width:100%}}
+
+/* i18n layout hardening (Dec 2026): link labels never break mid-label; the scenic hero never pushes the page wider than the screen. */
+.site-header nav a,.site-header .language-switch a,.parent-brand{white-space:nowrap}
+.site-header nav,.site-header .language-switch{min-width:0}
+.site-header .language-switch{flex-wrap:wrap}
+@media(max-width:1135px){.editorial-main .scenic-heading{margin-inline:-40px}}
+@media(max-width:800px){.editorial-main .scenic-heading{margin-inline:-8px}}
+.site-header nav a{display:flex;align-items:center}
+@media(max-width:480px){main .button{display:block;max-width:100%;text-align:center}}
+.cookie-actions{flex-wrap:wrap}
+.cookie-panel{max-width:calc(100vw - 20px)}

@@ -8,6 +8,20 @@
     onScroll();
     window.addEventListener('scroll', onScroll, {passive: true});
   }
+  // Layout guard: if the header links do not fit on one line (long Vietnamese/Spanish labels, large system fonts,
+  // an added language), collapse them into the Menu button instead of letting them wrap onto two lines.
+  if (top && menu) {
+    const wrap = top.querySelector('.wrap');
+    const fit = () => {
+      top.classList.remove('compact');
+      if (getComputedStyle(menu).display !== 'none') return; // already collapsed by the CSS breakpoint
+      if (wrap.scrollWidth > wrap.clientWidth + 1) top.classList.add('compact');
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  }
   if (top && menu) {
     menu.addEventListener('click', () => {
       const open = !top.classList.contains('open');

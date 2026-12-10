@@ -37,11 +37,18 @@
   function track(name, parameters) {
     if (consent === 'granted' && loaded) window.gtag('event', name, parameters);
   }
+  // Cookie banner copy follows the page language (path prefix), not always English.
+  const pageLang = (location.pathname.match(/^\/(es|vi)(?:\/|$)/) || [])[1] || 'en';
+  const COOKIE_COPY = {
+    en: {label: 'Website analytics choices', title: 'A little insight, with your permission.', body: 'Allow Google Analytics to help us understand visits and feature interest? Optional cookies stay off until you choose.', link: 'Privacy details', privacy: '/privacy/#website-analytics', no: 'No thanks', yes: 'Allow analytics'},
+    es: {label: 'Opciones de analítica del sitio', title: 'Un poco de información, con tu permiso.', body: '¿Permites que Google Analytics nos ayude a entender las visitas y el interés por las funciones? Las cookies opcionales siguen desactivadas hasta que elijas.', link: 'Detalles de privacidad', privacy: '/es/privacy/#website-analytics', no: 'No, gracias', yes: 'Permitir analítica'},
+    vi: {label: 'Lựa chọn phân tích trang web', title: 'Một chút thông tin, khi bạn cho phép.', body: 'Cho phép Google Analytics giúp chúng tôi hiểu lượt truy cập và mức quan tâm đến tính năng? Cookie tùy chọn sẽ tắt cho đến khi bạn chọn.', link: 'Chi tiết quyền riêng tư', privacy: '/vi/privacy/#website-analytics', no: 'Không, cảm ơn', yes: 'Cho phép phân tích'},
+  }[pageLang];
   const panel = document.createElement('section');
   panel.className = 'cookie-panel';
   panel.hidden = !!consent || !measurementId;
-  panel.setAttribute('aria-label', 'Website analytics choices');
-  panel.innerHTML = '<strong>A little insight, with your permission.</strong><p>Allow Google Analytics to help us understand visits and feature interest? Optional cookies stay off until you choose. <a href="/privacy/#website-analytics">Privacy details</a></p><div class="cookie-actions"><button type="button" data-consent="denied">No thanks</button><button type="button" data-consent="granted">Allow analytics</button></div>';
+  panel.setAttribute('aria-label', COOKIE_COPY.label);
+  panel.innerHTML = '<strong>' + COOKIE_COPY.title + '</strong><p>' + COOKIE_COPY.body + ' <a href="' + COOKIE_COPY.privacy + '">' + COOKIE_COPY.link + '</a></p><div class="cookie-actions"><button type="button" data-consent="denied">' + COOKIE_COPY.no + '</button><button type="button" data-consent="granted">' + COOKIE_COPY.yes + '</button></div>';
   document.body.appendChild(panel);
   panel.addEventListener('click', (event) => {
     const button = event.target.closest('[data-consent]');
