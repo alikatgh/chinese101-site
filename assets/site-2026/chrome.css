@@ -22,3 +22,16 @@ body{background:transparent!important}
 .site-header a:hover,body>nav:first-of-type a:hover,body>header:first-of-type:not(.top) a:hover{color:var(--bar-accent)!important}
 .site-header [aria-current=true],body>nav:first-of-type [aria-current=true],body>header:first-of-type:not(.top) [aria-current=true]{color:#fff!important;text-decoration-color:var(--bar-accent)}
 .site-header a:focus-visible,body>nav:first-of-type a:focus-visible,body>header:first-of-type:not(.top) a:focus-visible{outline:3px solid var(--bar-accent);outline-offset:3px}
+
+/* Layout hardening for wider system fonts (Dec 2026): GitHub's Ubuntu runners resolve system-ui to DejaVu Sans,
+   which is ~15% wider than Noto Sans, so the ES header dropped the language switch to a second row at 1024px and
+   the 320px nav grid overflowed. Tighten spacing on mid-size desktops and let the 320px nav grid shrink. */
+@media(min-width:801px) and (max-width:1180px){
+.site-header,.editorial .site-header{padding-inline:24px;column-gap:12px}
+.site-header nav,.editorial .site-header nav{column-gap:12px}
+}
+@media(max-width:460px){
+.site-header{padding-inline:12px}
+.site-header nav{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px}
+}
+body>nav a{white-space:nowrap}
