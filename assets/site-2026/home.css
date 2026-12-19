@@ -158,6 +158,30 @@ body.c26{margin:0;background:transparent;color:var(--ink);font:400 17px/1.6 var(
 .desk-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 18px;background:var(--paper-2);border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);flex-wrap:wrap}
 .desk-foot a{text-decoration:underline;text-underline-offset:3px}
 .desk-launch{color:var(--seal)!important;font-weight:650;text-decoration:none!important}
+.desk-replay-link{background:none;border:0;padding:0;font:600 12.5px var(--sans);color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.desk-replay-link:hover{color:var(--seal)}
+.desk-step-cta{width:100%;display:flex;justify-content:center;padding-top:4px}
+.desk-next-btn{width:100%;min-height:46px;font-size:15px}
+.desk-payoff{padding:22px 18px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.desk-payoff[hidden]{display:none}
+.desk-payoff-kicker{font:650 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--seal)}
+.desk-karaoke{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.desk-karaoke span{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--paper);font-size:32px;color:var(--ink);transition:transform .16s,border-color .16s,background .16s,color .16s}
+.desk-karaoke span.spoken{border-color:var(--seal);background:var(--seal);color:#fff;transform:translateY(-3px) scale(1.06)}
+.desk-payoff-py{font:500 16px/1.2 var(--sans);color:var(--muted)}
+.desk-quiz{width:100%;display:grid;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
+.desk-quiz-q{font:600 15px var(--sans);color:var(--ink)}
+.desk-quiz-opts{display:grid;gap:7px}
+.desk-quiz-opt{padding:11px 14px;border-radius:12px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font:550 14.5px var(--sans);cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.desk-quiz-opt:hover{border-color:var(--seal);background:var(--seal-soft)}
+.desk-quiz-opt.correct{border-color:#2f8a4f;background:rgba(47,138,79,.12);color:#1f6a3a}
+.desk-quiz-opt.wrong{border-color:var(--seal);opacity:.55}
+.desk-win{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--paper-art);border:1px solid rgba(47,138,79,.32)}
+.desk-win[hidden]{display:none}
+.desk-win-badge{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:rgba(47,138,79,.14);color:#1f6a3a;font:650 13px var(--sans)}
+.desk-win-copy{font-size:14px;color:var(--ink-2);line-height:1.5;max-width:44ch}
+.desk-win-btns{display:grid;gap:8px;width:100%}
+.desk-win-btns .btn{min-height:44px;font-size:14.5px;width:100%}
 @media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.hero .lede{max-width:none}}
 
 /* Manifesto Sheet */

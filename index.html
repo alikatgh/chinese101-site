@@ -61,13 +61,13 @@
 <!-- 1. HERO + LIVE INTERACTIVE CALLIGRAPHER'S DESK -->
 <section class="hero" id="desk" aria-labelledby="hero-title"><div class="wrap">
   <div>
-    <p class="kicker">Chinese characters, finally unforgettable</p>
-    <h1 id="hero-title" data-headline>Read real Chinese <em>sooner.</em></h1>
-    <p class="lede">Every character gets an unforgettable picture, a crystal-clear Mandarin voice, its exact radical equation, and a calm 5-minute recall rhythm.</p>
-    <p class="detail">3,500 characters, 1,184 studio syllable recordings, contextual sentences, stroke-by-stroke writing practice, and a 125,000-entry offline dictionary — with zero sign-up required.</p>
+    <p class="kicker">Chinese is easier than you think · prove it in 60 seconds</p>
+    <h1 id="hero-title" data-headline>Read a real Chinese sentence in <em>60 seconds.</em></h1>
+    <p class="lede">Try the interactive desk on the right right now — see the picture, hear native Mandarin tones, learn 5 characters, and read a full sentence before you even sign up.</p>
+    <p class="detail">Then keep going completely free: 800 curated characters (~5 months of 5-minute daily learning), all 1,184 studio Mandarin syllables, 3,500-character offline dictionary, stroke writing, and zero ads.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="https://app.chinese.aulenor.com" data-track="web_app_hero">Start free in browser →</a>
-      <a class="btn btn-ghost" href="/beta/" data-track="beta_details">Join Android beta</a>
+      <a class="btn btn-primary" href="https://app.chinese.aulenor.com/?intro=1" data-track="web_app_hero">Start 60s interactive lesson →</a>
+      <a class="btn btn-ghost" href="https://app.chinese.aulenor.com/account" data-track="web_app_signup">Create free account</a>
     </div>
     <ul class="platforms">
       <li><span class="dot" aria-hidden="true"></span>Web app · live now (free, no account)</li>
@@ -76,61 +76,94 @@
     </ul>
   </div>
 
-  <!-- Interactive Live Calligrapher's Desk powered by real studio .m4a audio & original WebP artwork -->
-  <div class="hero-desk" role="region" aria-label="Interactive Calligrapher’s Desk preview">
+  <!-- Interactive 60-Second Sentence Challenge ("今天下雨了" = It rained today!) -->
+  <div class="hero-desk" role="region" aria-label="60-second interactive Chinese lesson">
     <div class="desk-chrome">
-      <span class="desk-crumb"><span>Calligrapher’s Desk</span><span aria-hidden="true">·</span><strong id="desk-crumb-label">Lesson 01 · Live audio &amp; art</strong></span>
-      <span class="desk-live-pill"><span class="live-dot" aria-hidden="true"></span>Tap to hear &amp; morph</span>
+      <span class="desk-crumb"><span>60-Second Challenge</span><span aria-hidden="true">·</span><strong id="desk-crumb-label">Step 1 of 5 · Unlock a real sentence</strong></span>
+      <span class="desk-live-pill"><span class="live-dot" aria-hidden="true"></span>Real audio &amp; art</span>
     </div>
 
-    <div class="desk-switcher" role="tablist" aria-label="Choose a character to try">
-      <button type="button" role="tab" class="desk-pick" data-desk-char="好" aria-selected="true"><span lang="zh-Hans">好</span><small>hǎo</small></button>
-      <button type="button" role="tab" class="desk-pick" data-desk-char="家" aria-selected="false"><span lang="zh-Hans">家</span><small>jiā</small></button>
+    <div class="desk-switcher" role="tablist" aria-label="Five characters in today’s sentence">
+      <button type="button" role="tab" class="desk-pick" data-desk-char="今" aria-selected="true"><span lang="zh-Hans">今</span><small>jīn</small></button>
       <button type="button" role="tab" class="desk-pick" data-desk-char="天" aria-selected="false"><span lang="zh-Hans">天</span><small>tiān</small></button>
       <button type="button" role="tab" class="desk-pick" data-desk-char="下" aria-selected="false"><span lang="zh-Hans">下</span><small>xià</small></button>
       <button type="button" role="tab" class="desk-pick" data-desk-char="雨" aria-selected="false"><span lang="zh-Hans">雨</span><small>yǔ</small></button>
+      <button type="button" role="tab" class="desk-pick" data-desk-char="了" aria-selected="false"><span lang="zh-Hans">了</span><small>le</small></button>
     </div>
 
-    <div class="desk-stage-wrap">
+    <div class="desk-stage-wrap" id="desk-char-view">
       <div class="desk-square art-on" id="desk-square">
-        <img id="desk-art" class="desk-art" src="https://app.chinese.aulenor.com/data/media/art/597d.webp" alt="Mother embracing her laughing child — memory illustration for 好 (good)" width="512" height="512">
-        <span id="desk-han" class="desk-han" lang="zh-Hans">好</span>
+        <img id="desk-art" class="desk-art" src="https://app.chinese.aulenor.com/data/media/art/4eca.webp" alt="Sunlit hourglass beneath a roof — memory illustration for 今 (now)" width="512" height="512">
+        <span id="desk-han" class="desk-han" lang="zh-Hans">今</span>
       </div>
 
       <div class="desk-controls">
         <button type="button" class="desk-chip on" id="desk-art-toggle" aria-pressed="true">Memory picture</button>
         <button type="button" class="desk-audio-pill" id="desk-audio-btn" aria-label="Play studio Mandarin pronunciation">
           <span class="desk-play-icon" aria-hidden="true">▶</span>
-          <strong id="desk-py">hǎo</strong>
+          <strong id="desk-py">jīn</strong>
           <svg class="desk-tone-svg" width="58" height="24" viewBox="0 0 58 24" aria-hidden="true">
             <line x1="4" y1="5" x2="54" y2="5" class="t-guide"/>
             <line x1="4" y1="12" x2="54" y2="12" class="t-guide"/>
             <line x1="4" y1="19" x2="54" y2="19" class="t-guide"/>
-            <path id="desk-tone-path" d="M 5 14 Q 18 20 30 20 T 53 9" class="t-curve"/>
-            <circle id="desk-tone-bead" cx="5" cy="14" r="3.2" class="t-bead"/>
+            <path id="desk-tone-path" d="M 5 6 L 53 6" class="t-curve"/>
+            <circle id="desk-tone-bead" cx="5" cy="6" r="3.2" class="t-bead"/>
           </svg>
-          <span id="desk-tone-name" class="desk-tone-name">3rd · dipping</span>
+          <span id="desk-tone-name" class="desk-tone-name">1st · high</span>
         </button>
         <button type="button" class="desk-chip" id="desk-rate-btn" aria-pressed="false" title="Toggle slow 0.7× pronunciation">1×</button>
       </div>
 
       <div class="desk-meaning-block">
-        <p id="desk-en" class="desk-en">good · well</p>
-        <p id="desk-story" class="desk-story">Woman (<span lang="zh-Hans">女</span>) + child (<span lang="zh-Hans">子</span>) — tenderness and goodness in one unforgettable shape.</p>
+        <p id="desk-en" class="desk-en">now · today</p>
+        <p id="desk-story" class="desk-story">A sunlit hourglass caught right at the glowing present moment beneath a roof peak.</p>
       </div>
 
       <div class="desk-eq" id="desk-eq" aria-label="Character components">
-        <span class="eq-tile"><b lang="zh-Hans">女</b><small>woman</small></span>
-        <span class="eq-op">+</span>
-        <span class="eq-tile"><b lang="zh-Hans">子</b><small>child</small></span>
+        <span class="eq-tile"><b lang="zh-Hans">今</b><small>this moment</small></span>
         <span class="eq-op">=</span>
-        <span class="eq-result" lang="zh-Hans">好</span>
+        <span class="eq-result" lang="zh-Hans">今</span>
+      </div>
+
+      <div class="desk-step-cta">
+        <button type="button" class="btn btn-primary desk-next-btn" id="desk-next-btn">Next character: 天 (sky) →</button>
+      </div>
+    </div>
+
+    <!-- Step 6: Full Sentence Payoff + Comprehension Check + Free Tier Conversion -->
+    <div class="desk-payoff" id="desk-payoff-view" hidden>
+      <p class="desk-payoff-kicker">Now put all 5 together — you can read this!</p>
+      <div class="desk-karaoke" id="desk-karaoke" lang="zh-Hans">
+        <span>今</span><span>天</span><span>下</span><span>雨</span><span>了</span>
+      </div>
+      <p class="desk-payoff-py">Jīntiān xià yǔ le</p>
+      <button type="button" class="desk-audio-pill" id="desk-sentence-btn">
+        <span class="desk-play-icon" aria-hidden="true">▶</span>
+        <strong>Hear full studio sentence</strong>
+      </button>
+
+      <div class="desk-quiz" id="desk-quiz">
+        <p class="desk-quiz-q">What did you just read?</p>
+        <div class="desk-quiz-opts">
+          <button type="button" class="desk-quiz-opt" data-correct="0">Tomorrow will be sunny</button>
+          <button type="button" class="desk-quiz-opt" data-correct="1">It rained today</button>
+          <button type="button" class="desk-quiz-opt" data-correct="0">I speak Chinese well</button>
+        </div>
+      </div>
+
+      <div class="desk-win" id="desk-win" hidden>
+        <div class="desk-win-badge">✓ You just read real Chinese in 60 seconds!</div>
+        <p class="desk-win-copy">That’s just 5 characters. Your <strong>free tier unlocks 800 characters</strong> (~5 months of daily practice), all 1,184 studio syllables, stroke writing, and a 3,500-char dictionary — <strong>$0 forever, no card required.</strong></p>
+        <div class="desk-win-btns">
+          <a class="btn btn-primary" href="https://app.chinese.aulenor.com/today/practice">Save my 5 chars &amp; keep going free →</a>
+          <a class="btn btn-ghost" href="https://app.chinese.aulenor.com/account">Create free account to sync</a>
+        </div>
       </div>
     </div>
 
     <div class="desk-foot">
-      <span>Real studio audio &amp; original art from <a href="https://app.chinese.aulenor.com">app.chinese.aulenor.com</a></span>
-      <a class="desk-launch" href="https://app.chinese.aulenor.com/today/practice">Practice all 3,500 →</a>
+      <button type="button" class="desk-replay-link" id="desk-mode-toggle">Jump straight to sentence payoff →</button>
+      <a class="desk-launch" href="https://app.chinese.aulenor.com/?intro=1">Open full screen →</a>
     </div>
   </div>
 </div></section>

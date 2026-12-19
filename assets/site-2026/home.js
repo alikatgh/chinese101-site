@@ -77,25 +77,18 @@
     audio.play().catch(cleanup);
   }
 
-  // 3. Hero Interactive Calligrapher's Desk
+  // 3. Hero Interactive 60-Second Sentence Challenge (今 + 天 + 下 + 雨 + 了 -> 今天下雨了!)
+  const DESK_ORDER = ['今', '天', '下', '雨', '了'];
   const DESK_DATA = {
-    '好': {
-      py: 'hǎo', slug: 'hao3', toneName: '3rd · dipping',
-      path: 'M 5 14 Q 18 21 30 20 T 53 9',
-      art: `${MEDIA_BASE}/art/597d.webp`,
-      alt: 'Mother embracing her laughing child — memory illustration for 好 (good)',
-      en: 'good · well',
-      story: 'Woman (女) + child (子) — tenderness and goodness in one unforgettable shape.',
-      parts: [['女', 'woman'], ['子', 'child']],
-    },
-    '家': {
-      py: 'jiā', slug: 'jia1', toneName: '1st · high',
+    '今': {
+      py: 'jīn', slug: 'jin1', toneName: '1st · high',
       path: 'M 5 6 L 53 6',
-      art: `${MEDIA_BASE}/art/5bb6.webp`,
-      alt: 'Cozy pig resting beneath a warm tiled roof — memory illustration for 家 (home)',
-      en: 'home · family',
-      story: 'A tiled roof (宀) sheltering a plump pig (豕) — the traditional hearth of home.',
-      parts: [['宀', 'roof'], ['豕', 'pig']],
+      art: `${MEDIA_BASE}/art/4eca.webp`,
+      alt: 'Sunlit hourglass caught at the present moment — memory illustration for 今 (now)',
+      en: 'now · today',
+      story: 'A sunlit hourglass caught right at the glowing present moment beneath a roof peak.',
+      parts: [['今', 'this moment']],
+      nextLabel: 'Next character: 天 (sky) →',
     },
     '天': {
       py: 'tiān', slug: 'tian1', toneName: '1st · high',
@@ -103,17 +96,19 @@
       art: `${MEDIA_BASE}/art/5929.webp`,
       alt: 'Person stretching arms wide beneath an immense sky — memory illustration for 天 (sky)',
       en: 'sky · day',
-      story: 'One vast horizon (一) stretching above a person standing wide (大) — the sky.',
+      story: 'One vast horizon (一) stretching above a person standing wide (大) — together 今天 = today!',
       parts: [['一', 'one'], ['大', 'big']],
+      nextLabel: 'Next character: 下 (fall) →',
     },
     '下': {
       py: 'xià', slug: 'xia4', toneName: '4th · falling',
       path: 'M 5 6 Q 28 11 53 20',
       art: `${MEDIA_BASE}/art/4e0b.webp`,
       alt: 'Crimson autumn leaf falling below a branch — memory illustration for 下 (down)',
-      en: 'down · fall · below',
+      en: 'down · fall',
       story: 'A horizontal branch (一) with a mark pointing downward below it — down, fall.',
       parts: [['一', 'top bar'], ['卜', 'below']],
+      nextLabel: 'Next character: 雨 (rain) →',
     },
     '雨': {
       py: 'yǔ', slug: 'yu3', toneName: '3rd · dipping',
@@ -121,12 +116,27 @@
       art: `${MEDIA_BASE}/art/96e8.webp`,
       alt: 'Cloud with falling raindrops — memory illustration for 雨 (rain)',
       en: 'rain',
-      story: 'A wide sky cloud framing four clean falling raindrops — picture and character are one.',
+      story: 'A wide sky cloud framing four clean falling raindrops — picture and character are literally one.',
       parts: [['雨', 'rain radical']],
+      nextLabel: 'Last character: 了 (happened) →',
+    },
+    '了': {
+      py: 'le', slug: 'le5', toneName: 'Neutral',
+      path: 'M 5 12 L 53 13',
+      art: `${MEDIA_BASE}/art/4e86.webp`,
+      alt: 'Ink brush arc closing a page with golden spark — memory illustration for 了 (happened)',
+      en: 'completed · happened',
+      story: 'One crisp brush hook turning the page — it turns an action into something that happened.',
+      parts: [['了', 'completed']],
+      nextLabel: 'Read the full sentence: 今天下雨了 →',
     },
   };
 
-  let currentDeskChar = '好';
+  let currentDeskChar = '今';
+  let inPayoff = false;
+  const deskCharView = document.getElementById('desk-char-view');
+  const deskPayoffView = document.getElementById('desk-payoff-view');
+  const deskCrumbLabel = document.getElementById('desk-crumb-label');
   const deskSquare = document.getElementById('desk-square');
   const deskArt = document.getElementById('desk-art');
   const deskHan = document.getElementById('desk-han');
@@ -140,11 +150,64 @@
   const deskArtToggle = document.getElementById('desk-art-toggle');
   const deskAudioBtn = document.getElementById('desk-audio-btn');
   const deskRateBtn = document.getElementById('desk-rate-btn');
+  const deskNextBtn = document.getElementById('desk-next-btn');
+  const deskModeToggle = document.getElementById('desk-mode-toggle');
+  const deskSentenceBtn = document.getElementById('desk-sentence-btn');
+  const deskKaraoke = document.getElementById('desk-karaoke');
+  const deskWin = document.getElementById('desk-win');
+  const deskQuiz = document.getElementById('desk-quiz');
+
+  function showPayoff(autoplay) {
+    inPayoff = true;
+    if (deskCharView) deskCharView.hidden = true;
+    if (deskPayoffView) deskPayoffView.hidden = false;
+    if (deskCrumbLabel) deskCrumbLabel.textContent = 'Payoff · Read your first sentence!';
+    if (deskModeToggle) deskModeToggle.textContent = '← Review the 5 characters';
+    document.querySelectorAll('.desk-pick').forEach((btn) => btn.setAttribute('aria-selected', 'false'));
+    if (autoplay) playPayoffSentence();
+  }
+
+  function playPayoffSentence() {
+    if (!deskSentenceBtn || !deskKaraoke) return;
+    stopAudio();
+    const spans = Array.from(deskKaraoke.querySelectorAll('span'));
+    const clearSpoken = () => spans.forEach((s) => s.classList.remove('spoken'));
+    const audio = new Audio(`${MEDIA_BASE}/sentences/jintian_xiayu_le.m4a`);
+    audio.playbackRate = rate;
+    audio.preservesPitch = true;
+    activeAudio = audio;
+    activeEl = deskSentenceBtn;
+    deskSentenceBtn.classList.add('playing');
+    const cleanup = () => {
+      if (activeAudio !== audio) return;
+      clearSpoken();
+      stopAudio();
+    };
+    audio.onended = cleanup;
+    audio.onerror = cleanup;
+    audio.onplaying = () => {
+      const tick = () => {
+        if (activeAudio !== audio) return;
+        const dur = audio.duration && isFinite(audio.duration) ? audio.duration : 1.5;
+        const idx = Math.min(spans.length - 1, Math.floor((audio.currentTime / Math.max(0.2, dur)) * spans.length));
+        spans.forEach((s, i) => s.classList.toggle('spoken', i === idx));
+        if (!audio.paused && !audio.ended) activeRaf = requestAnimationFrame(tick);
+      };
+      activeRaf = requestAnimationFrame(tick);
+    };
+    audio.play().catch(cleanup);
+  }
 
   function renderDesk(han, autoplay) {
     const item = DESK_DATA[han];
     if (!item || !deskHan) return;
+    inPayoff = false;
+    if (deskCharView) deskCharView.hidden = false;
+    if (deskPayoffView) deskPayoffView.hidden = true;
+    if (deskModeToggle) deskModeToggle.textContent = 'Jump straight to sentence payoff →';
     currentDeskChar = han;
+    const stepNum = DESK_ORDER.indexOf(han) + 1;
+    if (deskCrumbLabel) deskCrumbLabel.textContent = `Step ${stepNum} of 5 · Unlock a real sentence`;
     deskHan.textContent = han;
     deskArt.src = item.art;
     deskArt.alt = item.alt;
@@ -153,6 +216,7 @@
     deskToneName.textContent = item.toneName;
     deskEn.textContent = item.en;
     deskStory.textContent = item.story;
+    if (deskNextBtn) deskNextBtn.textContent = item.nextLabel;
 
     deskEq.innerHTML = item.parts
       .map((p, i) => `${i > 0 ? '<span class="eq-op">+</span>' : ''}<span class="eq-tile"><b lang="zh-Hans">${p[0]}</b><small>${p[1]}</small></span>`)
@@ -178,6 +242,30 @@
 
   document.querySelectorAll('.desk-pick').forEach((btn) => {
     btn.addEventListener('click', () => renderDesk(btn.dataset.deskChar, true));
+  });
+  if (deskNextBtn) {
+    deskNextBtn.addEventListener('click', () => {
+      const idx = DESK_ORDER.indexOf(currentDeskChar);
+      if (idx >= 0 && idx < DESK_ORDER.length - 1) renderDesk(DESK_ORDER[idx + 1], true);
+      else showPayoff(true);
+    });
+  }
+  if (deskModeToggle) {
+    deskModeToggle.addEventListener('click', () => {
+      if (inPayoff) renderDesk('今', false);
+      else showPayoff(true);
+    });
+  }
+  if (deskSentenceBtn) deskSentenceBtn.addEventListener('click', playPayoffSentence);
+  document.querySelectorAll('.desk-quiz-opt').forEach((opt) => {
+    opt.addEventListener('click', () => {
+      const ok = opt.dataset.correct === '1';
+      opt.classList.add(ok ? 'correct' : 'wrong');
+      if (ok && deskWin && deskQuiz) {
+        deskQuiz.hidden = true;
+        deskWin.hidden = false;
+      }
+    });
   });
   if (deskArtToggle && deskSquare) {
     const flipArt = () => {
