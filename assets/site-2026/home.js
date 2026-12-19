@@ -111,6 +111,12 @@
       btn.classList.toggle('on', rate === 0.7);
       btn.setAttribute('aria-pressed', String(rate === 0.7));
     });
+    const storyRate = document.getElementById('story-rate-btn');
+    if (storyRate) {
+      storyRate.textContent = rate === 0.7 ? 'Speed: 0.7× slow' : 'Speed: 1×';
+      storyRate.classList.toggle('on', rate === 0.7);
+      storyRate.setAttribute('aria-pressed', String(rate === 0.7));
+    }
     const studioRate = document.getElementById('tone-studio-rate');
     if (studioRate) {
       studioRate.setAttribute('aria-pressed', String(rate === 0.7));
@@ -126,19 +132,19 @@
       han: '今', py: 'jīn', slug: 'jin1', toneName: '1st · high',
       path: 'M 5 6 L 61 6',
       art: `${MEDIA_BASE}/art/4eca.webp`,
-      kicker: 'Think Chinese is hard? Watch it click in 60 seconds.',
+      kicker: '60 seconds · prove Chinese clicks',
       headline: 'One glance. One voice.<br><em>Instant memory.</em>',
-      story: 'A sunlit hourglass caught right at the glowing present moment beneath a roof peak — <strong>now / today</strong>.',
-      parts: [['今', 'this moment']],
+      story: 'An hourglass under a roof — <strong>now / today</strong>.',
+      parts: [['今', 'now']],
       nextLabel: 'Next: 天 (sky) →',
     },
     {
       han: '天', py: 'tiān', slug: 'tian1', toneName: '1st · high',
       path: 'M 5 6 L 61 6',
       art: `${MEDIA_BASE}/art/5929.webp`,
-      kicker: 'Character 2 of 5 · Watch two shapes snap together',
-      headline: 'One bar above big.<br><em>That’s the sky.</em>',
-      story: 'A person standing wide (<strong>大</strong>) beneath one vast horizon line (<strong>一</strong>). Put them together: <strong>今天 = today!</strong>',
+      kicker: '2 of 5 · two shapes snap together',
+      headline: 'One line above big.<br><em>That’s the sky.</em>',
+      story: 'Big (<strong>大</strong>) under the horizon (<strong>一</strong>). Together: <strong>今天 = today</strong>.',
       parts: [['一', 'one'], ['大', 'big']],
       nextLabel: 'Next: 下 (fall) →',
     },
@@ -146,31 +152,31 @@
       han: '下', py: 'xià', slug: 'xia4', toneName: '4th · falling',
       path: 'M 5 6 Q 32 11 61 21',
       art: `${MEDIA_BASE}/art/4e0b.webp`,
-      kicker: 'Character 3 of 5 · Visual direction',
-      headline: 'A mark below the bar.<br><em>Down, falling.</em>',
-      story: 'A crimson autumn leaf drifting downward beneath a horizontal branch — <strong>down / fall</strong>.',
-      parts: [['一', 'top bar'], ['卜', 'below']],
+      kicker: '3 of 5 · pure visual direction',
+      headline: 'Below the bar.<br><em>Down, falling.</em>',
+      story: 'A mark pointing beneath the line — <strong>down / fall</strong>.',
+      parts: [['一', 'bar'], ['卜', 'below']],
       nextLabel: 'Next: 雨 (rain) →',
     },
     {
       han: '雨', py: 'yǔ', slug: 'yu3', toneName: '3rd · dipping',
       path: 'M 5 15 Q 22 23 36 21 T 61 9',
       art: `${MEDIA_BASE}/art/96e8.webp`,
-      kicker: 'Character 4 of 5 · Picture & character are one',
+      kicker: '4 of 5 · picture IS the character',
       headline: 'Look closely.<br><em>You see the rain.</em>',
-      story: 'A wide sky cloud framing four clean raindrops falling straight down. Together: <strong>下雨 = raining!</strong>',
-      parts: [['雨', 'rain cloud']],
+      story: 'Four raindrops falling from a cloud. Together: <strong>下雨 = raining</strong>.',
+      parts: [['雨', 'rain']],
       nextLabel: 'Final piece: 了 (done) →',
     },
     {
       han: '了', py: 'le', slug: 'le5', toneName: 'Neutral',
       path: 'M 5 13 L 61 14',
       art: `${MEDIA_BASE}/art/4e86.webp`,
-      kicker: 'Character 5 of 5 · One stroke completes the sentence',
+      kicker: '5 of 5 · completes the sentence',
       headline: 'Turn the page.<br><em>It happened.</em>',
-      story: 'One crisp brush hook closing the page — <strong>了</strong> turns an action into something that happened.',
-      parts: [['了', 'happened']],
-      nextLabel: 'Read the full sentence: 今天下雨了 →',
+      story: 'One simple mark showing something already happened.',
+      parts: [['了', 'done']],
+      nextLabel: 'Read the full sentence →',
     },
   ];
 
@@ -305,7 +311,7 @@
     morphFrame.addEventListener('click', flip);
     artBtn.addEventListener('click', flip);
   }
-  document.querySelectorAll('#hero-rate-btn, #payoff-rate-btn, #tone-studio-rate').forEach((btn) => {
+  document.querySelectorAll('#hero-rate-btn, #payoff-rate-btn, #story-rate-btn, #tone-studio-rate').forEach((btn) => {
     btn.addEventListener('click', () => {
       rate = rate === 1 ? 0.7 : 1;
       syncRateButtons();
@@ -400,7 +406,43 @@
     });
   }
 
-  /* ── 6. Scroll Choreography: Workspace Rail + Horizontal 01/05 Feature Gallery ── */
+  /* ── 5b. Gradual 3-Beat Visual Proof Story Controller (#showcase) ── */
+  const storyTrack = document.getElementById('story-scroll-track');
+  const storyTabs = Array.from(document.querySelectorAll('[data-story-beat]'));
+  const storyPanels = Array.from(document.querySelectorAll('[data-story-panel]'));
+  const storyCueText = document.getElementById('story-cue-text');
+  const storyProgFill = document.getElementById('story-progress-fill');
+  let activeStoryBeat = 0;
+  let storyLockUntil = 0;
+
+  function setStoryBeat(idx) {
+    const next = Math.max(0, Math.min(storyPanels.length - 1, idx));
+    if (next === activeStoryBeat) return;
+    activeStoryBeat = next;
+    storyTabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === next)));
+    storyPanels.forEach((p, i) => {
+      const on = i === next;
+      p.classList.toggle('is-active', on);
+      p.setAttribute('aria-hidden', String(!on));
+    });
+    if (storyCueText) storyCueText.textContent = `Scroll gently · ${next + 1} of ${storyPanels.length}`;
+    if (storyProgFill) storyProgFill.style.width = `${((next + 1) / storyPanels.length) * 100}%`;
+  }
+
+  storyTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => {
+      storyLockUntil = performance.now() + 700;
+      setStoryBeat(idx);
+      if (storyTrack && window.innerWidth > 960 && !reducedMotion) {
+        const rect = storyTrack.getBoundingClientRect();
+        const top = window.scrollY + rect.top;
+        const span = Math.max(1, storyTrack.offsetHeight - window.innerHeight);
+        window.scrollTo({ top: Math.round(top + ((idx + 0.35) / storyPanels.length) * span), behavior: 'smooth' });
+      }
+    });
+  });
+
+  /* ── 6. Scroll Choreography: 3-Beat Story + Workspace Rail + Horizontal 01/05 Gallery ── */
   const hTrackWrap = document.getElementById('hgallery-scroll-track');
   const hViewport = document.getElementById('hgallery-viewport');
   const hTrack = document.getElementById('hgallery-track');
@@ -410,7 +452,21 @@
   let scrollTick = false;
   const syncScrollChoreography = () => {
     scrollTick = false;
-    if (reducedMotion || window.innerWidth <= 1040) {
+    if (reducedMotion) return;
+
+    // 0) Sync gradual 3-beat visual story
+    if (storyTrack && storyPanels.length && window.innerWidth > 960 && performance.now() >= storyLockUntil) {
+      const r = storyTrack.getBoundingClientRect();
+      const span = storyTrack.offsetHeight - window.innerHeight;
+      if (span > 40) {
+        const prog = Math.min(0.9999, Math.max(0, -r.top / span));
+        const idx = Math.min(storyPanels.length - 1, Math.floor(prog * storyPanels.length));
+        setStoryBeat(idx);
+        if (storyProgFill) storyProgFill.style.width = `${Math.max(12, prog * 100).toFixed(1)}%`;
+      }
+    }
+
+    if (window.innerWidth <= 1040) {
       if (hTrack) hTrack.style.transform = '';
       return;
     }
@@ -456,14 +512,14 @@
   window.addEventListener('resize', syncScrollChoreography, { passive: true });
   syncScrollChoreography();
 
-  /* ── 7. Studio Audio Buttons across Horizontal Gallery, 4-Tone Studio & Art Gallery ── */
+  /* ── 7. Studio Audio Buttons across 3-Beat Story, Horizontal Gallery, 4-Tone Studio & Art Gallery ── */
   document.querySelectorAll('.tone-tile').forEach((tile) => {
     tile.addEventListener('click', () => playUrl(`${MEDIA_BASE}/syllables/${tile.dataset.toneSlug}.m4a`, tile));
   });
-  document.querySelectorAll('.art-card').forEach((card) => {
+  document.querySelectorAll('.art-card, .block-demo').forEach((card) => {
     card.addEventListener('click', () => playUrl(`${MEDIA_BASE}/syllables/${card.dataset.artSlug}.m4a`, card));
   });
-  document.querySelectorAll('.mini-sent-btn').forEach((btn) => {
+  document.querySelectorAll('.mini-sent-btn, .story-sent-card').forEach((btn) => {
     btn.addEventListener('click', () => playUrl(`${MEDIA_BASE}/sentences/${btn.dataset.sentId}.m4a`, btn));
   });
 

@@ -19,12 +19,12 @@
   <link rel="icon" href="/assets/app-icon.png" type="image/png">
   <link rel="preload" href="/assets/site-2026/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/site-2026/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site-2026/chrome.css?v=20261219b">
-  <link rel="stylesheet" href="/assets/site-2026/home.css?v=20261219b">
+  <link rel="stylesheet" href="/assets/site-2026/chrome.css?v=20261219c">
+  <link rel="stylesheet" href="/assets/site-2026/home.css?v=20261219c">
   <script src="/language.js?v=2"></script>
   <script src="/site.js?v=3" defer></script>
-  <script src="/assets/site-2026/ink-webgl.js?v=20261219b" defer></script>
-  <script src="/assets/site-2026/home.js?v=20261219b" defer></script>
+  <script src="/assets/site-2026/ink-webgl.js?v=20261219c" defer></script>
+  <script src="/assets/site-2026/home.js?v=20261219c" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chinese 101","applicationCategory":"EducationalApplication","operatingSystem":"Web, Android, iOS, macOS","url":"https://chinese.aulenor.com/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Learn 3,500 Chinese characters through original visual mnemonics, radical breakdowns, studio Mandarin pronunciation, stroke calligraphy, and calm daily recall.","publisher":{"@type":"Organization","name":"Aulenor","url":"https://aulenor.com/"}}</script>
 </head>
 <body class="c26">
@@ -80,9 +80,9 @@
     <!-- Continuous Animated Stage (Beats 0..4: Characters) -->
     <div class="lesson-stage" id="lesson-char-stage">
       <div class="lesson-copy">
-        <p class="kicker" id="lesson-kicker">Think Chinese is hard? Watch it click in 60 seconds.</p>
+        <p class="kicker" id="lesson-kicker">60 seconds · prove Chinese clicks</p>
         <h1 id="lesson-headline" class="lesson-h1">One glance. One voice.<br><em>Instant memory.</em></h1>
-        <p class="lesson-story" id="lesson-story">A sunlit hourglass caught right at the glowing present moment beneath a roof peak — <strong>now / today</strong>.</p>
+        <p class="lesson-story" id="lesson-story">An hourglass under a roof — <strong>now / today</strong>.</p>
 
         <div class="lesson-eq" id="lesson-eq" aria-label="Character formula">
           <span class="eq-tile"><b lang="zh-Hans">今</b><small>this moment</small></span>
@@ -158,13 +158,16 @@
       </div>
 
       <div class="payoff-victory" id="payoff-victory" hidden>
-        <div class="victory-pill">✓ 5 characters + 1 real Chinese sentence unlocked in 60 seconds!</div>
-        <h2>See how effortless Chinese feels when every medium works together?</h2>
-        <p class="victory-sub">You don’t need willpower or boring flashcards. Start free right now with <strong>800 curated characters</strong> (~5 months of 5-minute daily learning), all <strong>1,184 studio syllables</strong>, stroke calligraphy, and a <strong>3,500-char offline dictionary</strong> — zero credit card, zero ads.</p>
+        <div class="victory-pill">✓ 5 characters · 1 real sentence · 60 seconds</div>
+        <h2>You just read real Chinese.</h2>
+        <div class="victory-pills">
+          <span><strong>800</strong> chars free</span>
+          <span><strong>1,184</strong> studio voices</span>
+          <span><strong>$0</strong> no card, no ads</span>
+        </div>
         <div class="victory-actions">
-          <a class="btn btn-primary" href="https://app.chinese.aulenor.com/today/practice">Keep going free (800 characters) →</a>
-          <a class="btn btn-ghost" href="https://app.chinese.aulenor.com/account">Create free account to sync</a>
-          <a class="btn btn-ghost" href="#showcase">Explore everything below ↓</a>
+          <a class="btn btn-primary" href="https://app.chinese.aulenor.com/today/practice">Keep going free →</a>
+          <a class="btn btn-ghost" href="#showcase">See how it works ↓</a>
         </div>
       </div>
     </div>
@@ -176,57 +179,117 @@
      Zero ugly phone mockups — real embedded live app, WebGL silk, horizontal scroll gallery
      ═══════════════════════════════════════════════════════════════════════ -->
 
-<!-- 1. ANIMATED EDITORIAL MANIFESTO SHEET -->
-<section class="manifesto-band" id="showcase" aria-labelledby="manifesto-title"><div class="wrap">
-  <div class="manifesto-sheet reveal">
-    <div class="sheet-ribbon" aria-hidden="true"></div>
-    <div class="sheet-head">
-      <span class="sheet-crumb"><img src="/assets/app-icon.png" alt="" width="20" height="20"><strong>Chinese 101</strong><span aria-hidden="true">/</span><span id="manifesto-title">Built so real Chinese finally sticks</span></span>
-      <span class="sheet-stamp">One reading ladder</span>
-    </div>
-    <div class="sheet-meta">
-      <div><span>Built for</span><strong>Learners who want to read real Chinese, not tap cartoon mascots</strong></div>
-      <div><span>Live Studio Media</span><strong>1,184 syllables · 951 sentences · 388+ original illustrations</strong></div>
-      <div><span>Free Tier</span><strong>800 characters · full 3,500-char dictionary · zero ads · zero account</strong></div>
-    </div>
-    <div class="sheet-body">
-      <p class="manifesto-lead">
-        Chinese isn’t 3,500 random scribbles — it is living visual logic:
-        <span class="han-chip c1" lang="zh-Hans">雨 <small>rain</small></span>
-        <span class="han-chip c2" lang="zh-Hans">好 <small>good</small></span>
-        <span class="han-chip c3" lang="zh-Hans">家 <small>home</small></span>
-        <span class="han-chip c4" lang="zh-Hans">天 <small>sky</small></span>
-        <span class="han-chip c5" lang="zh-Hans">说 <small>speak</small></span>
-        <span class="han-chip c6" lang="zh-Hans">快 <small>fast</small></span>
-        snapping into real sentences from your very first minute.
-      </p>
-      <p class="manifesto-friction">
-        Learning shouldn’t mean
-        <span class="strike s1">drilling 500 disconnected flashcards</span>,
-        <span class="strike s2">guessing robotic TTS tones</span>, or
-        <span class="strike s3">getting guilt-tripped by a streak owl</span>
-        — it should feel like five calm minutes at a master calligrapher’s desk.
-      </p>
-    </div>
-    <div class="sheet-foot">
-      <div class="sheet-stats">
-        <div><strong>3,500</strong><span>characters</span></div>
-        <div><strong>1,184</strong><span>studio syllables</span></div>
-        <div><strong>951</strong><span>lesson sentences</span></div>
-        <div><strong>388+</strong><span>original artworks</span></div>
-        <div><strong>$0</strong><span>to start free</span></div>
+<!-- 1. GRADUAL 3-BEAT VISUAL PROOF STORY (ONE THOUGHT AT A TIME, ZERO WALLS OF TEXT) -->
+<section class="story-band" id="showcase" aria-labelledby="story-beat-1-h">
+  <div class="story-scroll-track" id="story-scroll-track">
+    <div class="story-sticky">
+      <canvas class="ink-webgl" data-ink-webgl="paper-mist" aria-hidden="true"></canvas>
+
+      <div class="wrap story-shell">
+        <div class="story-nav" role="tablist" aria-label="Why Chinese 101 works">
+          <button type="button" role="tab" class="story-tab" data-story-beat="0" aria-selected="true"><span>01</span>Visual logic</button>
+          <button type="button" role="tab" class="story-tab" data-story-beat="1" aria-selected="false"><span>02</span>Real voice</button>
+          <button type="button" role="tab" class="story-tab" data-story-beat="2" aria-selected="false"><span>03</span>Calm habit</button>
+        </div>
+
+        <div class="story-stage">
+          <!-- Beat 01: Visual Building Blocks -->
+          <div class="story-beat is-active" data-story-panel="0">
+            <p class="story-eyebrow">Why flashcards fail · Why this sticks</p>
+            <h2 class="story-h2" id="story-beat-1-h">Not 3,500 scribbles.<br><em>101 building blocks.</em></h2>
+            <p class="story-sub">Tap any equation to hear it snap together.</p>
+
+            <div class="story-blocks">
+              <button type="button" class="block-demo" data-art-slug="hao3">
+                <img src="https://app.chinese.aulenor.com/data/media/art/597d.webp" alt="好 good" width="256" height="256" loading="lazy">
+                <div class="bd-eq"><span lang="zh-Hans">女</span><small>woman</small><b>+</b><span lang="zh-Hans">子</span><small>child</small><b>=</b><strong lang="zh-Hans">好</strong></div>
+                <span class="bd-meta">▶ hǎo · good</span>
+              </button>
+              <button type="button" class="block-demo" data-art-slug="jia1">
+                <img src="https://app.chinese.aulenor.com/data/media/art/5bb6.webp" alt="家 home" width="256" height="256" loading="lazy">
+                <div class="bd-eq"><span lang="zh-Hans">宀</span><small>roof</small><b>+</b><span lang="zh-Hans">豕</span><small>pig</small><b>=</b><strong lang="zh-Hans">家</strong></div>
+                <span class="bd-meta">▶ jiā · home</span>
+              </button>
+              <button type="button" class="block-demo" data-art-slug="nan2">
+                <img src="https://app.chinese.aulenor.com/data/media/art/7537.webp" alt="男 male" width="256" height="256" loading="lazy">
+                <div class="bd-eq"><span lang="zh-Hans">田</span><small>field</small><b>+</b><span lang="zh-Hans">力</span><small>power</small><b>=</b><strong lang="zh-Hans">男</strong></div>
+                <span class="bd-meta">▶ nán · male</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Beat 02: Hear Every Tone Clearly -->
+          <div class="story-beat" data-story-panel="1" aria-hidden="true">
+            <p class="story-eyebrow">No robotic TTS · 1,184 studio syllables</p>
+            <h2 class="story-h2">Hear the exact tone.<br><em>Slow it to 0.7×.</em></h2>
+            <p class="story-sub">Tap a real lesson sentence right here.</p>
+
+            <div class="story-audio-stage">
+              <button type="button" class="story-sent-card" data-sent-id="tianhei_le">
+                <span class="ss-play" aria-hidden="true">▶</span>
+                <div><strong lang="zh-Hans">天黑了</strong><span>Tiān hēi le · It got dark</span></div>
+              </button>
+              <button type="button" class="story-sent-card" data-sent-id="zuotian_xiayu_le">
+                <span class="ss-play" aria-hidden="true">▶</span>
+                <div><strong lang="zh-Hans">昨天下雨了</strong><span>Zuótiān xià yǔ le · It rained yesterday</span></div>
+              </button>
+              <button type="button" class="story-sent-card" data-sent-id="ta_zhongwen_shuo_de_hen_hao">
+                <span class="ss-play" aria-hidden="true">▶</span>
+                <div><strong lang="zh-Hans">他中文说得很好</strong><span>He speaks Chinese very well</span></div>
+              </button>
+              <div class="story-audio-foot">
+                <button type="button" class="desk-chip" id="story-rate-btn" aria-pressed="false">Speed: 1×</button>
+                <span class="story-audio-note">Native studio audio · works on iPhone, Mac &amp; Android</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Beat 03: Calm 5-Minute Habit & Free Generosity -->
+          <div class="story-beat" data-story-panel="2" aria-hidden="true">
+            <p class="story-eyebrow">Built for real life · Zero guilt</p>
+            <h2 class="story-h2">Five calm minutes a day.<br><em>Free for months.</em></h2>
+            <p class="story-sub">No streak anxiety. No paywall on Day 2.</p>
+
+            <div class="story-proof-trio">
+              <div class="proof-tile">
+                <strong>5 min</strong>
+                <span>Daily calm ritual</span>
+                <small>Auto Grace Shields when life gets busy</small>
+              </div>
+              <div class="proof-tile is-accent">
+                <strong>800 chars</strong>
+                <span>Free forever · $0</span>
+                <small>~5 months of real reading, zero ads</small>
+              </div>
+              <div class="proof-tile">
+                <strong>Day 1</strong>
+                <span>Real sentences</span>
+                <small>Every story uses only what you learned</small>
+              </div>
+            </div>
+
+            <div class="story-cta-row">
+              <a class="btn btn-primary" href="#workspace">Try the live app below ↓</a>
+              <a class="btn btn-ghost" href="https://app.chinese.aulenor.com/today/practice">Start free right now →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-cue" aria-hidden="true">
+          <span class="story-cue-text" id="story-cue-text">Scroll gently · 1 of 3</span>
+          <div class="story-progress-bar"><span id="story-progress-fill"></span></div>
+        </div>
       </div>
-      <a class="btn btn-primary" href="#workspace">Explore the live app below ↓</a>
     </div>
   </div>
-</div></section>
+</section>
 
 <!-- 2. SCROLL-PINNED REAL EMBEDDED LIVE WEB APP STAGE (INSPIRED BY JOURS #WORKSPACE, 100% CHINESE 101) -->
 <section class="live-app-band" id="workspace" aria-labelledby="workspace-title">
   <div class="wrap workspace-intro reveal">
-    <span class="floating-badge">Real live web app · scroll or click</span>
-    <h2 class="display-h2" id="workspace-title">Your entire reading ladder. One calm desk.</h2>
-    <p class="workspace-sub">Scroll gently to glide through all 5 real views of the live Chinese 101 web app — or click straight inside to trace strokes, morph artwork, play native audio, and inspect any character.</p>
+    <span class="floating-badge">Live interactive web app</span>
+    <h2 class="display-h2" id="workspace-title">Try it right here.</h2>
+    <p class="workspace-sub">Scroll to switch screens — or click straight inside to trace, listen, and explore.</p>
   </div>
 
   <div class="live-scroll-track" id="live-scroll-track">
@@ -237,23 +300,23 @@
         <div class="live-rail" role="tablist" aria-label="Jump to view in live Chinese 101 app">
           <button type="button" class="rail-step" role="tab" data-demo-route="/today/practice" aria-selected="true">
             <span class="rail-step-title">Calligrapher’s Desk</span>
-            <span class="rail-step-desc">Morph original illustrations behind animated strokes, draw inline with Write, hear studio audio, and test blind recall.</span>
+            <span class="rail-step-desc">Morph artwork into strokes, trace inline, and test recall.</span>
           </button>
           <button type="button" class="rail-step" role="tab" data-demo-route="/stories" aria-selected="false">
             <span class="rail-step-title">Cumulative Stories</span>
-            <span class="rail-step-desc">Every story chapter reuses ONLY characters introduced in earlier lessons — zero mystery words, instant reading confidence.</span>
+            <span class="rail-step-desc">Real chapters using only characters you already learned.</span>
           </button>
           <button type="button" class="rail-step" role="tab" data-demo-route="/lessons/01_simple_sentences" aria-selected="false">
-            <span class="rail-step-title">Studio Context Lessons</span>
-            <span class="rail-step-desc">951 studio-recorded sentences with live karaoke character glow, literal breakdowns, and quiet parallel translations.</span>
+            <span class="rail-step-title">Studio Lessons</span>
+            <span class="rail-step-desc">951 studio sentences with live character-by-character glow.</span>
           </button>
           <button type="button" class="rail-step" role="tab" data-demo-route="/characters" aria-selected="false">
-            <span class="rail-step-title">3,500-Char Shape Atlas</span>
-            <span class="rail-step-desc">Search by pinyin, meaning, or 101 visual shape keys — inspect full component families and stroke animations offline.</span>
+            <span class="rail-step-title">3,500-Char Atlas</span>
+            <span class="rail-step-desc">Search by pinyin, meaning, or 101 visual shapes offline.</span>
           </button>
           <button type="button" class="rail-step" role="tab" data-demo-route="/" aria-selected="false">
             <span class="rail-step-title">Today &amp; Habit Rings</span>
-            <span class="rail-step-desc">Calm 5-minute daily queue, automatic Streak Grace Shields, 90-second Comeback warm-up, and Tomorrow’s cliffhanger.</span>
+            <span class="rail-step-desc">Calm 5-minute queue, Grace Shields, and 90-second comebacks.</span>
           </button>
 
           <div class="rail-utilities">
@@ -288,9 +351,9 @@
       <canvas class="ink-webgl" data-ink-webgl="silk-caustics" aria-hidden="true"></canvas>
       <div class="wrap hgallery-head">
         <div>
-          <p class="label">Every medium working as one</p>
+          <p class="label">How memory actually works</p>
           <h2 class="display-h2" id="hgallery-title">Why characters stay forever.</h2>
-          <p class="hgallery-lead">Scroll to glide through radical logic, picture-to-stroke morphing, karaoke studio sentences, zero-guilt habits, and 4 learning languages.</p>
+          <p class="hgallery-lead">Five quiet layers working together — scroll across to feel each one.</p>
         </div>
         <div class="hgallery-progress" aria-hidden="true">
           <span class="hgallery-count" id="hgallery-count">01 / 05</span>
@@ -322,7 +385,7 @@
             </div>
             <div>
               <h3>Every character has a reason</h3>
-              <p>Tap any radical inside a compound character to explore its own meaning, strokes, and entire family web — grounded in Make Me a Hanzi data, never made up.</p>
+              <p>Tap any part to see its meaning and entire character family.</p>
             </div>
           </article>
 
@@ -334,8 +397,8 @@
               <div class="mini-morph"><img src="https://app.chinese.aulenor.com/data/media/art/7537.webp" alt="男 male illustration" loading="lazy"><span lang="zh-Hans">男</span><small>field + strength = male</small></div>
             </div>
             <div>
-              <h3>388+ original editorial illustrations</h3>
-              <p>Bespoke illustrations on warm archival paper morph softly behind animated stroke sequences — and let you trace or draw freehand right on the desk.</p>
+              <h3>388+ original illustrations</h3>
+              <p>Bespoke art morphs softly behind animated strokes you can trace.</p>
             </div>
           </article>
 
@@ -360,8 +423,8 @@
               </button>
             </div>
             <div>
-              <h3>Real Mandarin, crisp at 1× or 0.7×</h3>
-              <p>Tap any sentence above right now. Universal AAC studio audio works natively on Safari, iOS, Chrome, and Android with pitch-preserved slow speed.</p>
+              <h3>Crisp studio audio, 1× or 0.7×</h3>
+              <p>Tap any sentence above — native voice, zero robotic pitch shift.</p>
             </div>
           </article>
 
@@ -375,8 +438,8 @@
               <div class="hv-row"><span>✨ Tomorrow Cliffhanger</span><strong>Next 3 unlocked</strong></div>
             </div>
             <div>
-              <h3>Zero-guilt daily retention</h3>
-              <p>Miss a busy Tuesday without losing your streak. Come back to a calm 90-second warm-up instead of a punishing wall of overdue cards.</p>
+              <h3>Zero-guilt daily rhythm</h3>
+              <p>Miss a day without losing your streak. Return to a 90-second warm-up.</p>
             </div>
           </article>
 
@@ -394,8 +457,8 @@
               <p class="lv-note">125,000+ CC-CEDICT entries · 101 shape keys · 100% offline</p>
             </div>
             <div>
-              <h3>Learn from the language you think in</h3>
-              <p>Switch cleanly across English, Русский, Español, and Tiếng Việt — with Chinese characters, pinyin, and native Mandarin audio unified across all four.</p>
+              <h3>Learn in your language</h3>
+              <p>English, Русский, Español, and Tiếng Việt — 100% offline.</p>
             </div>
           </article>
 
@@ -411,9 +474,9 @@
   <div class="wrap" style="position:relative;z-index:2">
     <div class="tones-header reveal">
       <div>
-        <p class="label">Studio Mandarin Pronunciation · 1,184 / 1,184 syllables</p>
-        <h2 id="tones-title">Hear all four tones. Slow them down without pitch distortion.</h2>
-        <p class="tones-sub">Every syllable across all 3,500 characters is pre-mastered in universal AAC audio with live 5-level Chao tone contours and pitch-preserved 0.7× playback.</p>
+        <p class="label">1,184 studio syllables</p>
+        <h2 id="tones-title">Hear all four tones clearly.</h2>
+        <p class="tones-sub">Tap each card — then flip to 0.7× to hear the pitch curve cleanly.</p>
       </div>
       <button type="button" class="tone-speed-toggle" id="tone-studio-rate" aria-pressed="false">Speed: <strong>1× natural</strong> · Switch to 0.7×</button>
     </div>
@@ -464,12 +527,12 @@
       </div>
       <div>
         <p class="label">Reading Lens · coming next</p>
-        <h3 class="lens-side-h3">Start from the Chinese you actually want to read.</h3>
-        <p class="lens-side-p">Tap any glowing character in the passage to toggle it as known. Reading Lens turns real menus, messages, and news stories into your exact next lesson.</p>
+        <h3 class="lens-side-h3">Read what you actually care about.</h3>
+        <p class="lens-side-p">Tap any glowing character to mark it known.</p>
         <ol class="lens-steps">
-          <li><div><h3>Paste any Chinese text</h3><p>From a website, a chat, or a street sign. Any length.</p></div></li>
-          <li><div><h3>See your exact coverage</h3><p>Characters you know stay plain. Missing gaps light up with a live count.</p></div></li>
-          <li><div><h3>Learn only the gaps</h3><p>Unknown characters drop straight into your Calligrapher’s Desk with art, audio, and recall.</p></div></li>
+          <li><div><h3>Paste any Chinese</h3><p>Menus, chats, or articles.</p></div></li>
+          <li><div><h3>See your coverage</h3><p>Unknown characters light up live.</p></div></li>
+          <li><div><h3>Learn only the gaps</h3><p>Sent straight to your desk.</p></div></li>
         </ol>
       </div>
     </div>
@@ -479,9 +542,9 @@
 <!-- 5. MUSEUM-GRADE ART GALLERY -->
 <section class="section gallery-band" id="gallery" aria-labelledby="gallery-title"><div class="wrap">
   <div class="section-head reveal">
-    <p class="label">Original Visual Mnemonics · 388+ live &amp; growing</p>
-    <h2 id="gallery-title">Tap any artwork to hear its Mandarin voice.</h2>
-    <p>Every core dictionary key and early-lesson character gets a bespoke editorial illustration designed for 2-second memory recall — zero clipart, zero clutter.</p>
+    <p class="label">388+ original artworks</p>
+    <h2 id="gallery-title">Tap a picture. Hear its voice.</h2>
+    <p>Designed so one glance locks the character into memory.</p>
   </div>
 
   <div class="art-gallery reveal" id="art-gallery">
@@ -505,12 +568,12 @@
   <div class="ecosystem-card reveal">
     <canvas class="ink-webgl" data-ink-webgl="obsidian-lacquer" aria-hidden="true"></canvas>
     <div class="eco-copy">
-      <p class="label eco-label">OPEN ECOSYSTEM · JOURS.INTEGRATION.V1</p>
-      <h2 id="habits-title">Sync your daily Mandarin habit into Jours — with zero backend.</h2>
-      <p class="eco-lead">Chinese 101 has no server, no database, and no tracking cookies. One click connects your streak, due reviews, and 5-minute study tasks straight into your <a href="https://jours.aulenor.com" style="color:var(--ember)">Jours</a> daily planner.</p>
+      <p class="label eco-label">OPEN ECOSYSTEM · ZERO BACKEND</p>
+      <h2 id="habits-title">One tap into your daily planner.</h2>
+      <p class="eco-lead">Connect your 5-minute Chinese habit straight into <a href="https://jours.aulenor.com" style="color:var(--ember)">Jours</a> — zero servers, zero cookies.</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://app.chinese.aulenor.com/connect/jours">Connect to Jours →</a>
-        <a class="btn btn-on-dark-ghost" href="/blog/jours-integration/">Read the zero-backend DX story</a>
+        <a class="btn btn-on-dark-ghost" href="/blog/jours-integration/">How it works</a>
       </div>
     </div>
     <div class="jours-preview" aria-label="Chinese 101 connected to Jours daily plan">
@@ -534,32 +597,32 @@
 
 <!-- 7. HONEST PLANS (FREE GENEROSITY -> NATURAL PREMIUM UPGRADE) -->
 <section class="section" id="plans" aria-labelledby="plans-title" style="padding-top:0"><div class="wrap">
-  <div class="section-head reveal"><p class="label">Generous free tier · Honest pricing</p><h2 id="plans-title">Months of real learning for $0. Upgrade only when you want all 3,500.</h2><p>Start with 800 curated characters (~5 months at 5 characters/day), 100% of studio syllable recordings, full 3,500-character offline dictionary, and three complete starter lessons — free forever, zero ads.</p></div>
+  <div class="section-head reveal"><p class="label">Honest pricing</p><h2 id="plans-title">5 months free. Upgrade only if you love it.</h2><p>800 characters, all 1,184 studio voices, and the full 3,500-char dictionary — $0 forever.</p></div>
   <div class="plans reveal">
     <article class="plan">
       <h3>Free</h3>
-      <p class="sub">$0 forever · zero ads · zero credit card.</p>
+      <p class="sub">$0 forever · zero ads · zero card.</p>
       <ul>
-        <li><span>800 curated characters with original art, strokes, writing &amp; recall</span></li>
-        <li><span>All 1,184 studio Mandarin syllables (1× &amp; 0.7×) + 5-level tone curves</span></li>
-        <li><span>Full 3,500-character offline dictionary &amp; 101 shape keys</span></li>
-        <li><span>Starter lessons, cumulative stories, Grace Shields &amp; Jours sync</span></li>
+        <li><span>800 curated characters with art, strokes &amp; recall</span></li>
+        <li><span>All 1,184 studio Mandarin voices (1× &amp; 0.7×)</span></li>
+        <li><span>Full 3,500-character offline dictionary</span></li>
+        <li><span>Starter lessons, stories &amp; Jours sync</span></li>
       </ul>
       <div style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-primary" href="https://app.chinese.aulenor.com/today/practice">Start free right now →</a>
+        <a class="btn btn-primary" href="https://app.chinese.aulenor.com/today/practice">Start free now →</a>
         <a class="btn btn-ghost" href="https://app.chinese.aulenor.com/account">Create free account</a>
       </div>
     </article>
     <article class="plan premium">
       <h3>Premium</h3>
-      <p class="sub">$4.99/mo or $29.99/yr — when you’re ready for the full ladder.</p>
+      <p class="sub">$4.99/mo or $29.99/yr — all 3,500 characters.</p>
       <ul>
-        <li><span>Guided daily learning across all 3,500 characters</span></li>
-        <li><span>Full lesson &amp; story library with 951+ studio contextual sentences</span></li>
-        <li><span>Reading Lens gap-driven lessons when it ships <span class="soon">Planned</span></span></li>
-        <li><span>No ads, no tracking, restore purchases across Apple &amp; Android</span></li>
+        <li><span>Guided daily path through all 3,500 characters</span></li>
+        <li><span>Full library of 951+ studio sentence lessons</span></li>
+        <li><span>Reading Lens gap lessons <span class="soon">Planned</span></span></li>
+        <li><span>Zero ads · restore across Apple &amp; Android</span></li>
       </ul>
-      <div style="margin-top:26px"><a class="btn btn-primary" href="/beta/">Get up to 6 mo free as Android tester →</a></div>
+      <div style="margin-top:26px"><a class="btn btn-primary" href="/beta/">Get up to 6 mo free (Android beta) →</a></div>
     </article>
   </div>
   <p class="plans-note">Native store subscriptions are billed through Apple App Store or Google Play (localized prices shown before confirming; cancel anytime). Android founding testers receive up to 6 months Premium free with no card or auto-renewal.</p>
@@ -583,8 +646,8 @@
 <section class="section get" aria-labelledby="get-title">
   <canvas class="ink-webgl" data-ink-webgl="obsidian-lacquer" aria-hidden="true"></canvas>
   <div class="wrap" style="position:relative;z-index:2">
-    <h2 id="get-title">Start with five characters today.</h2>
-    <p class="lead">You just proved Chinese can click in 60 seconds. Keep your momentum going — free in your browser, zero sign-up required.</p>
+    <h2 id="get-title">Five characters. Five minutes.</h2>
+    <p class="lead">Free in your browser right now — no sign-up required.</p>
     <div class="actions">
       <a class="btn btn-primary" href="https://app.chinese.aulenor.com/today/practice" data-track="web_app_footer">Start free on Web →</a>
       <a class="btn btn-on-dark-ghost" href="/beta/" data-track="beta_support">Join Android beta</a>
