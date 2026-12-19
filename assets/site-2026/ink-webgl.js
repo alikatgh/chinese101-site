@@ -1,12 +1,8 @@
 /* Chinese 101 Sunlit Silk & Morning Sky WebGL Shader Engine (2026-12)
- * Light, cheerful, airy GPU fluid shaders built for effortless beginner clarity:
- *   Pure Sunlit Paper (#FFFEFB) · Warm Apricot (#FFE3C8) · Cheerful Coral (#F26A4B)
- *   Morning Sky (#D8ECFF) · Fresh Jade Mint (#D4F2E4) · Soft Honey Gold (#F9DE9B)
- * Modes:
- *   - paper-mist    : Sunlit ivory with joyful coral-apricot & mint breeze (60s Lesson Hero)
- *   - sunlit-sky    : Crisp morning sky-blue & soft peach-gold daylight glow (Live App & 4-Tone Studio)
- *   - silk-caustics : Warm sunlit cream & honey-coral ribbons reacting to scroll (3-Beat Story & CTA)
- * IntersectionObserver-gated (zero off-screen GPU work), DPR-clamped, reduced-motion safe.
+ * Bulletproof light-first GPU fluid shaders:
+ *   - alpha: true + CSS opacity: 0 until first verified gl.drawArrays frame (NEVER renders black!)
+ *   - Removes .is-ready on webglcontextlost so CSS sunlit mesh fallback stays seamlessly visible
+ *   - IntersectionObserver-gated (zero off-screen GPU work), DPR-clamped, reduced-motion safe
  */
 (() => {
   'use strict';
@@ -24,7 +20,7 @@
   `;
 
   const FRAG = `
-    precision highp float;
+    precision mediump float;
     varying vec2 v_uv;
     uniform float u_time;
     uniform vec2 u_res;
@@ -32,17 +28,8 @@
     uniform float u_scroll;
     uniform int u_mode;
 
-    const vec3 PAPER    = vec3(1.000, 0.996, 0.984); // #FFFEFB
-    const vec3 CREAM    = vec3(0.992, 0.976, 0.949); // #FDF9F2
-    const vec3 APRICOT  = vec3(1.000, 0.890, 0.784); // #FFE3C8
-    const vec3 CORAL    = vec3(0.949, 0.416, 0.294); // #F26A4B
-    const vec3 HONEY    = vec3(0.984, 0.878, 0.620); // #FBE09E
-    const vec3 SKY      = vec3(0.847, 0.925, 1.000); // #D8ECFF
-    const vec3 SKY_BASE = vec3(0.957, 0.978, 1.000); // #F4F9FF
-    const vec3 MINT     = vec3(0.824, 0.949, 0.890); // #D2F2E3
-
     float hash(vec2 p) {
-      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
     }
 
     float noise(vec2 p) {
@@ -69,13 +56,21 @@
     }
 
     void main() {
+      vec3 PAPER    = vec3(1.000, 0.996, 0.984);
+      vec3 CREAM    = vec3(0.992, 0.976, 0.949);
+      vec3 APRICOT  = vec3(1.000, 0.894, 0.796);
+      vec3 CORAL    = vec3(0.949, 0.440, 0.310);
+      vec3 HONEY    = vec3(0.988, 0.898, 0.660);
+      vec3 SKY      = vec3(0.855, 0.933, 1.000);
+      vec3 SKY_BASE = vec3(0.960, 0.980, 1.000);
+      vec3 MINT     = vec3(0.835, 0.955, 0.898);
+
       vec2 uv = v_uv;
       vec2 aspect = vec2(u_res.x / max(u_res.y, 1.0), 1.0);
       vec2 p = (uv - 0.5) * aspect;
       vec2 m = (u_mouse - 0.5) * aspect;
       float t = u_time * 0.16;
 
-      // Mode 0: paper-mist (Bright sunlit paper with cheerful peach & mint daylight wash)
       if (u_mode == 0) {
         vec2 q = vec2(fbm(p * 1.4 + vec2(t * 0.42, -t * 0.25)), fbm(p * 1.7 + vec2(-t * 0.32, t * 0.36)));
         float w = fbm(p * 1.8 + q * 1.15 + m * 0.18);
@@ -94,7 +89,6 @@
         return;
       }
 
-      // Mode 1: sunlit-sky (Airy, crisp morning sky-pearl with soft apricot & mint sunshine)
       if (u_mode == 1) {
         vec2 q = vec2(fbm(p * 1.45 + vec2(t * 0.38, -t * 0.28)), fbm(p * 1.75 + vec2(-t * 0.32, t * 0.40)));
         float w = fbm(p * 1.9 + q * 1.2 + m * 0.2 + vec2(0.0, u_scroll * 0.32));
@@ -113,7 +107,6 @@
         return;
       }
 
-      // Mode 2: silk-caustics (Joyful warm sunlight & coral-honey silk ribbons)
       vec2 q = vec2(fbm(p * 1.6 + vec2(t * 0.36, u_scroll * 0.3)), fbm(p * 1.9 - vec2(t * 0.28, -t * 0.24)));
       float w = fbm(p * 2.0 + q * 1.2 + m * 0.18);
       vec3 col = mix(CREAM, PAPER, smoothstep(0.1, 0.94, w));
@@ -134,106 +127,126 @@
     'silk-caustics': 2,
   };
 
-  const canvases = Array.from(document.querySelectorAll('canvas[data-ink-webgl]'));
-  if (!canvases.length) return;
+  function compile(gl, type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      gl.deleteShader(sh);
+      return null;
+    }
+    return sh;
+  }
 
-  let mouseX = 0.5;
-  let mouseY = 0.5;
-  let targetMX = 0.5;
-  let targetMY = 0.5;
-  window.addEventListener('pointermove', (e) => {
-    targetMX = e.clientX / Math.max(1, window.innerWidth);
-    targetMY = 1 - e.clientY / Math.max(1, window.innerHeight);
-  }, { passive: true });
-
-  const instances = [];
-
-  canvases.forEach((canvas) => {
-    const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, preserveDrawingBuffer: false });
+  function mount(canvas) {
+    const mode = MODE_MAP[canvas.dataset.inkWebgl || 'paper-mist'] ?? 0;
+    const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false });
     if (!gl) return;
 
-    const compile = (type, src) => {
-      const s = gl.createShader(type);
-      gl.shaderSource(s, src);
-      gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
-      return s;
-    };
-    const vs = compile(gl.VERTEX_SHADER, VERT);
-    const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+    const vs = compile(gl, gl.VERTEX_SHADER, VERT);
+    const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
     if (!vs || !fs) return;
+
     const prog = gl.createProgram();
     gl.attachShader(prog, vs);
     gl.attachShader(prog, fs);
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(gl.LINK_STATUS)) return;
-    gl.useProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
 
     const buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, 'a_pos');
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
-    const modeName = canvas.dataset.inkWebgl || 'paper-mist';
-    const inst = {
-      canvas,
-      gl,
-      prog,
-      mode: MODE_MAP[modeName] ?? 0,
-      visible: false,
-      uTime: gl.getUniformLocation(prog, 'u_time'),
-      uRes: gl.getUniformLocation(prog, 'u_res'),
-      uMouse: gl.getUniformLocation(prog, 'u_mouse'),
-      uScroll: gl.getUniformLocation(prog, 'u_scroll'),
-      uMode: gl.getUniformLocation(prog, 'u_mode'),
-      resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-        const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
-        if (canvas.width !== w || canvas.height !== h) {
-          canvas.width = w;
-          canvas.height = h;
-          gl.viewport(0, 0, w, h);
-        }
-      },
-    };
-    inst.resize();
-    instances.push(inst);
-  });
+    const aPos = gl.getAttribLocation(prog, 'a_pos');
+    const uTime = gl.getUniformLocation(prog, 'u_time');
+    const uRes = gl.getUniformLocation(prog, 'u_res');
+    const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+    const uScroll = gl.getUniformLocation(prog, 'u_scroll');
+    const uMode = gl.getUniformLocation(prog, 'u_mode');
 
-  if (!instances.length) return;
+    let w = 0;
+    let h = 0;
+    let raf = 0;
+    let visible = false;
+    let lost = false;
+    let painted = false;
+    let mx = 0.5;
+    let my = 0.5;
+    let tmx = 0.5;
+    let tmy = 0.5;
+    const start = performance.now();
 
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      const hit = instances.find((i) => i.canvas === entry.target);
-      if (hit) hit.visible = entry.isIntersecting;
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      lost = true;
+      canvas.classList.remove('is-ready');
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
     });
-  }, { rootMargin: '120px' });
-  instances.forEach((i) => io.observe(i.canvas));
 
-  window.addEventListener('resize', () => instances.forEach((i) => i.resize()), { passive: true });
-
-  const start = performance.now();
-  const render = (now) => {
-    const t = (now - start) * 0.001;
-    mouseX += (targetMX - mouseX) * 0.06;
-    mouseY += (targetMY - mouseY) * 0.06;
-    const scrollNorm = window.scrollY / Math.max(1, document.body.scrollHeight - window.innerHeight);
-
-    for (const inst of instances) {
-      if (!inst.visible) continue;
-      inst.resize();
-      const { gl } = inst;
-      gl.uniform1f(inst.uTime, t);
-      gl.uniform2f(inst.uRes, inst.canvas.width, inst.canvas.height);
-      gl.uniform2f(inst.uMouse, mouseX, mouseY);
-      gl.uniform1f(inst.uScroll, scrollNorm);
-      gl.uniform1i(inst.uMode, inst.mode);
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    const host = canvas.parentElement;
+    if (host) {
+      host.addEventListener('pointermove', (e) => {
+        const r = host.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          tmx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+          tmy = Math.max(0, Math.min(1, 1 - (e.clientY - r.top) / r.height));
+        }
+      }, { passive: true });
     }
-    requestAnimationFrame(render);
-  };
-  requestAnimationFrame(render);
+
+    function draw(now) {
+      if (lost) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const nw = Math.max(2, Math.floor(rect.width * dpr * 0.72));
+      const nh = Math.max(2, Math.floor(rect.height * dpr * 0.72));
+      if (nw !== w || nh !== h) {
+        w = nw;
+        h = nh;
+        canvas.width = w;
+        canvas.height = h;
+      }
+
+      mx += (tmx - mx) * 0.06;
+      my += (tmy - my) * 0.06;
+      const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const scrollProg = Math.min(1, Math.max(0, window.scrollY / maxS));
+
+      gl.viewport(0, 0, w, h);
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform1f(uTime, (now - start) * 0.001);
+      gl.uniform2f(uRes, w, h);
+      gl.uniform2f(uMouse, mx, my);
+      gl.uniform1f(uScroll, scrollProg);
+      gl.uniform1i(uMode, mode);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      if (!painted) {
+        painted = true;
+        if (gl.getError() === gl.NO_ERROR) canvas.classList.add('is-ready');
+      }
+      if (visible) {
+        raf = requestAnimationFrame(draw);
+      } else {
+        raf = 0;
+      }
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      if (visible && !raf && !lost) raf = requestAnimationFrame(draw);
+      else if (!visible && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }, { rootMargin: '140px 0px' });
+    io.observe(canvas);
+    requestAnimationFrame(draw);
+  }
+
+  function init() {
+    document.querySelectorAll('canvas[data-ink-webgl]').forEach(mount);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
