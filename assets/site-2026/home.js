@@ -1,30 +1,56 @@
-/* Chinese 101 flagship homepage: sticky nav, live Calligrapher's Desk, 4-Tone Studio audio, interactive Reading Lens, art gallery audio, and preview tabs. */
+/* Chinese 101 Flagship Motion & Interactive Lesson Engine (2026-12)
+ * - Act I: Full-viewport 6-beat continuous Mandarin lesson (今 → 天 → 下 → 雨 → 了 → 今天下雨了)
+ * - Act II: Jours-grade scroll choreography (IntersectionObserver reveals, scroll-pinned live app rail,
+ *           horizontal scroll-driven 01/05 feature gallery, 4-Tone Studio audio, interactive Reading Lens)
+ */
 (() => {
   'use strict';
 
   const MEDIA_BASE = 'https://app.chinese.aulenor.com/data/media';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Sticky header & mobile menu
-  const top = document.querySelector('.top');
-  const menu = document.querySelector('.menu-btn');
-  if (top) {
-    const onScroll = () => top.classList.toggle('scrolled', window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
+  /* ── 1. Sticky Top Nav Solid State + Mobile Drawer ── */
+  const topNav = document.querySelector('#top-nav') || document.querySelector('.top');
+  const heroSentinel = document.querySelector('#hero-sentinel');
+  if (topNav && heroSentinel && 'IntersectionObserver' in window) {
+    new IntersectionObserver(
+      (entries) => topNav.classList.toggle('is-solid', !entries[0].isIntersecting),
+      { threshold: 0.08 }
+    ).observe(heroSentinel);
   }
-  if (top && menu) {
-    menu.addEventListener('click', () => {
-      const open = !top.classList.contains('open');
-      top.classList.toggle('open', open);
-      menu.setAttribute('aria-expanded', String(open));
+  const menuBtn = document.querySelector('.menu-btn');
+  if (topNav && menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      const open = !topNav.classList.contains('open');
+      topNav.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
     });
-    top.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => {
-      top.classList.remove('open');
-      menu.setAttribute('aria-expanded', 'false');
+    topNav.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => {
+      topNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
     }));
   }
 
-  // 2. Shared bulletproof universal .m4a studio audio player
+  /* ── 2. Scroll Reveals (Manifesto Chips, Strikethroughs, Sections) ── */
+  const revealTargets = document.querySelectorAll('.reveal');
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    revealTargets.forEach((el) => el.classList.add('is-in'));
+  } else {
+    const revIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            revIO.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    revealTargets.forEach((el) => revIO.observe(el));
+  }
+
+  /* ── 3. Universal AAC .m4a Studio Audio Engine ── */
   let activeAudio = null;
   let activeEl = null;
   let activeRaf = null;
@@ -33,8 +59,7 @@
   function stopAudio() {
     if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
     if (activeAudio) {
-      activeAudio.onended = null;
-      activeAudio.onerror = null;
+      activeAudio.onplaying = activeAudio.onended = activeAudio.onerror = null;
       try { activeAudio.pause(); } catch {}
       try { activeAudio.removeAttribute('src'); activeAudio.load(); } catch {}
       activeAudio = null;
@@ -45,13 +70,14 @@
     }
   }
 
-  function playStudioSlug(slug, triggerEl, onProgress) {
+  function playUrl(url, triggerEl, onProgress, onDone) {
     if (activeEl === triggerEl && activeAudio) {
       stopAudio();
+      onDone?.();
       return;
     }
     stopAudio();
-    const audio = new Audio(`${MEDIA_BASE}/syllables/${slug}.m4a`);
+    const audio = new Audio(url);
     audio.playbackRate = rate;
     audio.preservesPitch = true;
     activeAudio = audio;
@@ -61,229 +87,30 @@
     const cleanup = () => {
       if (activeAudio !== audio) return;
       stopAudio();
+      onDone?.();
     };
     audio.onended = cleanup;
     audio.onerror = cleanup;
-
     if (onProgress) {
-      const tick = () => {
-        if (activeAudio !== audio) return;
-        const dur = audio.duration && isFinite(audio.duration) ? audio.duration : 0.7;
-        onProgress(Math.max(0, Math.min(1, audio.currentTime / Math.max(0.15, dur))));
-        if (!audio.paused && !audio.ended) activeRaf = requestAnimationFrame(tick);
+      audio.onplaying = () => {
+        const tick = () => {
+          if (activeAudio !== audio) return;
+          const dur = audio.duration && isFinite(audio.duration) ? audio.duration : 0.8;
+          onProgress(Math.max(0, Math.min(1, audio.currentTime / Math.max(0.15, dur))));
+          if (!audio.paused && !audio.ended) activeRaf = requestAnimationFrame(tick);
+        };
+        activeRaf = requestAnimationFrame(tick);
       };
-      audio.onplaying = () => { activeRaf = requestAnimationFrame(tick); };
     }
     audio.play().catch(cleanup);
   }
-
-  // 3. Hero Interactive 60-Second Sentence Challenge (今 + 天 + 下 + 雨 + 了 -> 今天下雨了!)
-  const DESK_ORDER = ['今', '天', '下', '雨', '了'];
-  const DESK_DATA = {
-    '今': {
-      py: 'jīn', slug: 'jin1', toneName: '1st · high',
-      path: 'M 5 6 L 53 6',
-      art: `${MEDIA_BASE}/art/4eca.webp`,
-      alt: 'Sunlit hourglass caught at the present moment — memory illustration for 今 (now)',
-      en: 'now · today',
-      story: 'A sunlit hourglass caught right at the glowing present moment beneath a roof peak.',
-      parts: [['今', 'this moment']],
-      nextLabel: 'Next character: 天 (sky) →',
-    },
-    '天': {
-      py: 'tiān', slug: 'tian1', toneName: '1st · high',
-      path: 'M 5 6 L 53 6',
-      art: `${MEDIA_BASE}/art/5929.webp`,
-      alt: 'Person stretching arms wide beneath an immense sky — memory illustration for 天 (sky)',
-      en: 'sky · day',
-      story: 'One vast horizon (一) stretching above a person standing wide (大) — together 今天 = today!',
-      parts: [['一', 'one'], ['大', 'big']],
-      nextLabel: 'Next character: 下 (fall) →',
-    },
-    '下': {
-      py: 'xià', slug: 'xia4', toneName: '4th · falling',
-      path: 'M 5 6 Q 28 11 53 20',
-      art: `${MEDIA_BASE}/art/4e0b.webp`,
-      alt: 'Crimson autumn leaf falling below a branch — memory illustration for 下 (down)',
-      en: 'down · fall',
-      story: 'A horizontal branch (一) with a mark pointing downward below it — down, fall.',
-      parts: [['一', 'top bar'], ['卜', 'below']],
-      nextLabel: 'Next character: 雨 (rain) →',
-    },
-    '雨': {
-      py: 'yǔ', slug: 'yu3', toneName: '3rd · dipping',
-      path: 'M 5 14 Q 18 21 30 20 T 53 9',
-      art: `${MEDIA_BASE}/art/96e8.webp`,
-      alt: 'Cloud with falling raindrops — memory illustration for 雨 (rain)',
-      en: 'rain',
-      story: 'A wide sky cloud framing four clean falling raindrops — picture and character are literally one.',
-      parts: [['雨', 'rain radical']],
-      nextLabel: 'Last character: 了 (happened) →',
-    },
-    '了': {
-      py: 'le', slug: 'le5', toneName: 'Neutral',
-      path: 'M 5 12 L 53 13',
-      art: `${MEDIA_BASE}/art/4e86.webp`,
-      alt: 'Ink brush arc closing a page with golden spark — memory illustration for 了 (happened)',
-      en: 'completed · happened',
-      story: 'One crisp brush hook turning the page — it turns an action into something that happened.',
-      parts: [['了', 'completed']],
-      nextLabel: 'Read the full sentence: 今天下雨了 →',
-    },
-  };
-
-  let currentDeskChar = '今';
-  let inPayoff = false;
-  const deskCharView = document.getElementById('desk-char-view');
-  const deskPayoffView = document.getElementById('desk-payoff-view');
-  const deskCrumbLabel = document.getElementById('desk-crumb-label');
-  const deskSquare = document.getElementById('desk-square');
-  const deskArt = document.getElementById('desk-art');
-  const deskHan = document.getElementById('desk-han');
-  const deskPy = document.getElementById('desk-py');
-  const deskTonePath = document.getElementById('desk-tone-path');
-  const deskToneBead = document.getElementById('desk-tone-bead');
-  const deskToneName = document.getElementById('desk-tone-name');
-  const deskEn = document.getElementById('desk-en');
-  const deskStory = document.getElementById('desk-story');
-  const deskEq = document.getElementById('desk-eq');
-  const deskArtToggle = document.getElementById('desk-art-toggle');
-  const deskAudioBtn = document.getElementById('desk-audio-btn');
-  const deskRateBtn = document.getElementById('desk-rate-btn');
-  const deskNextBtn = document.getElementById('desk-next-btn');
-  const deskModeToggle = document.getElementById('desk-mode-toggle');
-  const deskSentenceBtn = document.getElementById('desk-sentence-btn');
-  const deskKaraoke = document.getElementById('desk-karaoke');
-  const deskWin = document.getElementById('desk-win');
-  const deskQuiz = document.getElementById('desk-quiz');
-
-  function showPayoff(autoplay) {
-    inPayoff = true;
-    if (deskCharView) deskCharView.hidden = true;
-    if (deskPayoffView) deskPayoffView.hidden = false;
-    if (deskCrumbLabel) deskCrumbLabel.textContent = 'Payoff · Read your first sentence!';
-    if (deskModeToggle) deskModeToggle.textContent = '← Review the 5 characters';
-    document.querySelectorAll('.desk-pick').forEach((btn) => btn.setAttribute('aria-selected', 'false'));
-    if (autoplay) playPayoffSentence();
-  }
-
-  function playPayoffSentence() {
-    if (!deskSentenceBtn || !deskKaraoke) return;
-    stopAudio();
-    const spans = Array.from(deskKaraoke.querySelectorAll('span'));
-    const clearSpoken = () => spans.forEach((s) => s.classList.remove('spoken'));
-    const audio = new Audio(`${MEDIA_BASE}/sentences/jintian_xiayu_le.m4a`);
-    audio.playbackRate = rate;
-    audio.preservesPitch = true;
-    activeAudio = audio;
-    activeEl = deskSentenceBtn;
-    deskSentenceBtn.classList.add('playing');
-    const cleanup = () => {
-      if (activeAudio !== audio) return;
-      clearSpoken();
-      stopAudio();
-    };
-    audio.onended = cleanup;
-    audio.onerror = cleanup;
-    audio.onplaying = () => {
-      const tick = () => {
-        if (activeAudio !== audio) return;
-        const dur = audio.duration && isFinite(audio.duration) ? audio.duration : 1.5;
-        const idx = Math.min(spans.length - 1, Math.floor((audio.currentTime / Math.max(0.2, dur)) * spans.length));
-        spans.forEach((s, i) => s.classList.toggle('spoken', i === idx));
-        if (!audio.paused && !audio.ended) activeRaf = requestAnimationFrame(tick);
-      };
-      activeRaf = requestAnimationFrame(tick);
-    };
-    audio.play().catch(cleanup);
-  }
-
-  function renderDesk(han, autoplay) {
-    const item = DESK_DATA[han];
-    if (!item || !deskHan) return;
-    inPayoff = false;
-    if (deskCharView) deskCharView.hidden = false;
-    if (deskPayoffView) deskPayoffView.hidden = true;
-    if (deskModeToggle) deskModeToggle.textContent = 'Jump straight to sentence payoff →';
-    currentDeskChar = han;
-    const stepNum = DESK_ORDER.indexOf(han) + 1;
-    if (deskCrumbLabel) deskCrumbLabel.textContent = `Step ${stepNum} of 5 · Unlock a real sentence`;
-    deskHan.textContent = han;
-    deskArt.src = item.art;
-    deskArt.alt = item.alt;
-    deskPy.textContent = item.py;
-    deskTonePath.setAttribute('d', item.path);
-    deskToneName.textContent = item.toneName;
-    deskEn.textContent = item.en;
-    deskStory.textContent = item.story;
-    if (deskNextBtn) deskNextBtn.textContent = item.nextLabel;
-
-    deskEq.innerHTML = item.parts
-      .map((p, i) => `${i > 0 ? '<span class="eq-op">+</span>' : ''}<span class="eq-tile"><b lang="zh-Hans">${p[0]}</b><small>${p[1]}</small></span>`)
-      .join('') + `<span class="eq-op">=</span><span class="eq-result" lang="zh-Hans">${han}</span>`;
-
-    document.querySelectorAll('.desk-pick').forEach((btn) => {
-      btn.setAttribute('aria-selected', String(btn.dataset.deskChar === han));
-    });
-    if (autoplay) playDeskAudio();
-  }
-
-  function playDeskAudio() {
-    const item = DESK_DATA[currentDeskChar];
-    if (!item || !deskAudioBtn) return;
-    playStudioSlug(item.slug, deskAudioBtn, (p) => {
-      if (!deskTonePath || !deskToneBead || typeof deskTonePath.getTotalLength !== 'function') return;
-      const len = deskTonePath.getTotalLength();
-      const pt = deskTonePath.getPointAtLength(len * p);
-      deskToneBead.setAttribute('cx', pt.x.toFixed(1));
-      deskToneBead.setAttribute('cy', pt.y.toFixed(1));
-    });
-  }
-
-  document.querySelectorAll('.desk-pick').forEach((btn) => {
-    btn.addEventListener('click', () => renderDesk(btn.dataset.deskChar, true));
-  });
-  if (deskNextBtn) {
-    deskNextBtn.addEventListener('click', () => {
-      const idx = DESK_ORDER.indexOf(currentDeskChar);
-      if (idx >= 0 && idx < DESK_ORDER.length - 1) renderDesk(DESK_ORDER[idx + 1], true);
-      else showPayoff(true);
-    });
-  }
-  if (deskModeToggle) {
-    deskModeToggle.addEventListener('click', () => {
-      if (inPayoff) renderDesk('今', false);
-      else showPayoff(true);
-    });
-  }
-  if (deskSentenceBtn) deskSentenceBtn.addEventListener('click', playPayoffSentence);
-  document.querySelectorAll('.desk-quiz-opt').forEach((opt) => {
-    opt.addEventListener('click', () => {
-      const ok = opt.dataset.correct === '1';
-      opt.classList.add(ok ? 'correct' : 'wrong');
-      if (ok && deskWin && deskQuiz) {
-        deskQuiz.hidden = true;
-        deskWin.hidden = false;
-      }
-    });
-  });
-  if (deskArtToggle && deskSquare) {
-    const flipArt = () => {
-      const on = deskSquare.classList.toggle('art-on');
-      deskArtToggle.classList.toggle('on', on);
-      deskArtToggle.setAttribute('aria-pressed', String(on));
-    };
-    deskArtToggle.addEventListener('click', flipArt);
-    deskSquare.addEventListener('click', flipArt);
-  }
-  if (deskAudioBtn) deskAudioBtn.addEventListener('click', playDeskAudio);
 
   function syncRateButtons() {
-    if (deskRateBtn) {
-      deskRateBtn.textContent = rate === 0.7 ? '0.7×' : '1×';
-      deskRateBtn.classList.toggle('on', rate === 0.7);
-      deskRateBtn.setAttribute('aria-pressed', String(rate === 0.7));
-    }
+    document.querySelectorAll('#hero-rate-btn, #payoff-rate-btn').forEach((btn) => {
+      btn.textContent = rate === 0.7 ? '0.7×' : '1×';
+      btn.classList.toggle('on', rate === 0.7);
+      btn.setAttribute('aria-pressed', String(rate === 0.7));
+    });
     const studioRate = document.getElementById('tone-studio-rate');
     if (studioRate) {
       studioRate.setAttribute('aria-pressed', String(rate === 0.7));
@@ -292,31 +119,355 @@
         : 'Speed: <strong>1× natural</strong> · Switch to 0.7×';
     }
   }
-  if (deskRateBtn) {
-    deskRateBtn.addEventListener('click', () => {
-      rate = rate === 1 ? 0.7 : 1;
-      syncRateButtons();
+
+  /* ── 4. ACT I: Continuous 6-Beat Interactive Lesson (今 → 天 → 下 → 雨 → 了 → 今天下雨了) ── */
+  const BEATS = [
+    {
+      han: '今', py: 'jīn', slug: 'jin1', toneName: '1st · high',
+      path: 'M 5 6 L 61 6',
+      art: `${MEDIA_BASE}/art/4eca.webp`,
+      kicker: 'Think Chinese is hard? Watch it click in 60 seconds.',
+      headline: 'One glance. One voice.<br><em>Instant memory.</em>',
+      story: 'A sunlit hourglass caught right at the glowing present moment beneath a roof peak — <strong>now / today</strong>.',
+      parts: [['今', 'this moment']],
+      nextLabel: 'Next: 天 (sky) →',
+    },
+    {
+      han: '天', py: 'tiān', slug: 'tian1', toneName: '1st · high',
+      path: 'M 5 6 L 61 6',
+      art: `${MEDIA_BASE}/art/5929.webp`,
+      kicker: 'Character 2 of 5 · Watch two shapes snap together',
+      headline: 'One bar above big.<br><em>That’s the sky.</em>',
+      story: 'A person standing wide (<strong>大</strong>) beneath one vast horizon line (<strong>一</strong>). Put them together: <strong>今天 = today!</strong>',
+      parts: [['一', 'one'], ['大', 'big']],
+      nextLabel: 'Next: 下 (fall) →',
+    },
+    {
+      han: '下', py: 'xià', slug: 'xia4', toneName: '4th · falling',
+      path: 'M 5 6 Q 32 11 61 21',
+      art: `${MEDIA_BASE}/art/4e0b.webp`,
+      kicker: 'Character 3 of 5 · Visual direction',
+      headline: 'A mark below the bar.<br><em>Down, falling.</em>',
+      story: 'A crimson autumn leaf drifting downward beneath a horizontal branch — <strong>down / fall</strong>.',
+      parts: [['一', 'top bar'], ['卜', 'below']],
+      nextLabel: 'Next: 雨 (rain) →',
+    },
+    {
+      han: '雨', py: 'yǔ', slug: 'yu3', toneName: '3rd · dipping',
+      path: 'M 5 15 Q 22 23 36 21 T 61 9',
+      art: `${MEDIA_BASE}/art/96e8.webp`,
+      kicker: 'Character 4 of 5 · Picture & character are one',
+      headline: 'Look closely.<br><em>You see the rain.</em>',
+      story: 'A wide sky cloud framing four clean raindrops falling straight down. Together: <strong>下雨 = raining!</strong>',
+      parts: [['雨', 'rain cloud']],
+      nextLabel: 'Final piece: 了 (done) →',
+    },
+    {
+      han: '了', py: 'le', slug: 'le5', toneName: 'Neutral',
+      path: 'M 5 13 L 61 14',
+      art: `${MEDIA_BASE}/art/4e86.webp`,
+      kicker: 'Character 5 of 5 · One stroke completes the sentence',
+      headline: 'Turn the page.<br><em>It happened.</em>',
+      story: 'One crisp brush hook closing the page — <strong>了</strong> turns an action into something that happened.',
+      parts: [['了', 'happened']],
+      nextLabel: 'Read the full sentence: 今天下雨了 →',
+    },
+  ];
+
+  let beatIdx = 0;
+  let maxUnlocked = 0;
+  const charStage = document.getElementById('lesson-char-stage');
+  const payoffStage = document.getElementById('lesson-payoff-stage');
+  const counterEl = document.getElementById('lesson-counter');
+  const kickerEl = document.getElementById('lesson-kicker');
+  const headlineEl = document.getElementById('lesson-headline');
+  const storyEl = document.getElementById('lesson-story');
+  const eqEl = document.getElementById('lesson-eq');
+  const nextBtn = document.getElementById('lesson-next-btn');
+  const prevBtn = document.getElementById('lesson-prev-btn');
+  const morphFrame = document.getElementById('hero-morph-frame');
+  const artImg = document.getElementById('hero-art-img');
+  const hanGlyph = document.getElementById('hero-han-glyph');
+  const pyEl = document.getElementById('hero-py');
+  const tonePath = document.getElementById('hero-tone-path');
+  const toneBead = document.getElementById('hero-tone-bead');
+  const toneName = document.getElementById('hero-tone-name');
+  const audioBtn = document.getElementById('hero-audio-btn');
+  const artBtn = document.getElementById('hero-art-btn');
+  const payoffBtn = document.getElementById('payoff-sentence-btn');
+  const payoffKaraoke = document.getElementById('payoff-karaoke');
+  const payoffQuiz = document.getElementById('payoff-quiz');
+  const payoffVictory = document.getElementById('payoff-victory');
+
+  function playHeroSyllable() {
+    const b = BEATS[beatIdx];
+    if (!b || !audioBtn) return;
+    playUrl(`${MEDIA_BASE}/syllables/${b.slug}.m4a`, audioBtn, (p) => {
+      if (!tonePath || !toneBead || typeof tonePath.getTotalLength !== 'function') return;
+      const pt = tonePath.getPointAtLength(tonePath.getTotalLength() * p);
+      toneBead.setAttribute('cx', pt.x.toFixed(1));
+      toneBead.setAttribute('cy', pt.y.toFixed(1));
     });
   }
 
-  // 4. Live 4-Tone Studio Tiles
-  const studioRateBtn = document.getElementById('tone-studio-rate');
-  if (studioRateBtn) {
-    studioRateBtn.addEventListener('click', () => {
+  function playHeroSentence() {
+    if (!payoffBtn || !payoffKaraoke) return;
+    const tiles = Array.from(payoffKaraoke.querySelectorAll('button'));
+    const clear = () => tiles.forEach((t) => t.classList.remove('spoken'));
+    playUrl(
+      `${MEDIA_BASE}/sentences/jintian_xiayu_le.m4a`,
+      payoffBtn,
+      (p) => {
+        const idx = Math.min(tiles.length - 1, Math.floor(p * tiles.length));
+        tiles.forEach((t, i) => t.classList.toggle('spoken', i === idx));
+      },
+      clear
+    );
+  }
+
+  function setBeat(next, autoplay) {
+    stopAudio();
+    beatIdx = Math.max(0, Math.min(BEATS.length, next));
+    maxUnlocked = Math.max(maxUnlocked, beatIdx);
+
+    document.querySelectorAll('.ldot').forEach((d, i) => {
+      d.setAttribute('aria-selected', String(i === beatIdx));
+      d.classList.toggle('done', i < beatIdx);
+    });
+
+    if (beatIdx >= BEATS.length) {
+      if (counterEl) counterEl.textContent = 'Beat 6 of 6 · Full Sentence Payoff!';
+      if (charStage) charStage.hidden = true;
+      if (payoffStage) payoffStage.hidden = false;
+      if (autoplay) playHeroSentence();
+      return;
+    }
+
+    const applyContent = () => {
+      const b = BEATS[beatIdx];
+      if (counterEl) counterEl.textContent = `Beat ${beatIdx + 1} of 6 · Character ${beatIdx + 1}`;
+      if (kickerEl) kickerEl.textContent = b.kicker;
+      if (headlineEl) headlineEl.innerHTML = b.headline;
+      if (storyEl) storyEl.innerHTML = b.story;
+      if (artImg) { artImg.src = b.art; artImg.alt = `Memory illustration for ${b.han}`; }
+      if (hanGlyph) hanGlyph.textContent = b.han;
+      if (pyEl) pyEl.textContent = b.py;
+      if (tonePath) tonePath.setAttribute('d', b.path);
+      if (toneName) toneName.textContent = b.toneName;
+      if (nextBtn) nextBtn.textContent = b.nextLabel;
+      if (prevBtn) prevBtn.hidden = beatIdx === 0;
+      if (eqEl) {
+        eqEl.innerHTML = b.parts
+          .map((p, i) => `${i > 0 ? '<span class="eq-op">+</span>' : ''}<span class="eq-tile"><b lang="zh-Hans">${p[0]}</b><small>${p[1]}</small></span>`)
+          .join('') + `<span class="eq-op">=</span><span class="eq-result" lang="zh-Hans">${b.han}</span>`;
+      }
+      document.querySelectorAll('.rib-cell').forEach((c, i) => {
+        c.classList.toggle('now', i === beatIdx);
+        c.classList.toggle('done', i < beatIdx || (i <= maxUnlocked && i !== beatIdx));
+      });
+    };
+
+    if (payoffStage) payoffStage.hidden = true;
+    if (charStage) {
+      charStage.hidden = false;
+      if (!reducedMotion && autoplay) {
+        charStage.classList.add('is-swapping');
+        window.setTimeout(() => {
+          applyContent();
+          charStage.classList.remove('is-swapping');
+          playHeroSyllable();
+        }, 170);
+      } else {
+        applyContent();
+        if (autoplay) playHeroSyllable();
+      }
+    }
+  }
+
+  if (nextBtn) nextBtn.addEventListener('click', () => setBeat(beatIdx + 1, true));
+  if (prevBtn) prevBtn.addEventListener('click', () => setBeat(beatIdx - 1, true));
+  document.querySelectorAll('.ldot, .rib-cell').forEach((el) => {
+    el.addEventListener('click', () => setBeat(Number(el.dataset.beat) || 0, true));
+  });
+  if (audioBtn) audioBtn.addEventListener('click', playHeroSyllable);
+  if (payoffBtn) payoffBtn.addEventListener('click', playHeroSentence);
+  if (payoffKaraoke) {
+    payoffKaraoke.querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => playUrl(`${MEDIA_BASE}/syllables/${btn.dataset.charSlug}.m4a`, btn));
+    });
+  }
+  if (morphFrame && artBtn) {
+    const flip = () => {
+      const on = morphFrame.classList.toggle('art-on');
+      artBtn.classList.toggle('on', on);
+      artBtn.setAttribute('aria-pressed', String(on));
+    };
+    morphFrame.addEventListener('click', flip);
+    artBtn.addEventListener('click', flip);
+  }
+  document.querySelectorAll('#hero-rate-btn, #payoff-rate-btn, #tone-studio-rate').forEach((btn) => {
+    btn.addEventListener('click', () => {
       rate = rate === 1 ? 0.7 : 1;
       syncRateButtons();
     });
+  });
+  document.querySelectorAll('.payoff-opt').forEach((opt) => {
+    opt.addEventListener('click', () => {
+      const ok = opt.dataset.ok === '1';
+      opt.classList.add(ok ? 'correct' : 'wrong');
+      if (ok && payoffQuiz && payoffVictory) {
+        window.setTimeout(() => {
+          payoffQuiz.hidden = true;
+          payoffVictory.hidden = false;
+        }, 320);
+      }
+    });
+  });
+
+  /* ── 5. Scroll-Pinned Live Embedded Web App Controller (Jours #workspace pattern) ── */
+  const iframe = document.getElementById('live-app-iframe');
+  const iframeUrl = document.getElementById('iframe-url-label');
+  const railSteps = Array.from(document.querySelectorAll('[data-demo-route]'));
+  const liveTrack = document.getElementById('live-scroll-track');
+  const liveThemeBtn = document.getElementById('live-theme-toggle');
+  let activeRoute = '/today/practice';
+  let activeIdx = 0;
+  let liveTheme = 'light';
+  let navTimer = null;
+  let scrollLockUntil = 0;
+
+  function postToApp(msg) {
+    if (!iframe || !iframe.contentWindow) return;
+    try { iframe.contentWindow.postMessage(msg, '*'); } catch {}
   }
+
+  function selectLiveRoute(route, source) {
+    if (!route || route === activeRoute) return;
+    const prevIdx = activeIdx;
+    const nextIdx = railSteps.findIndex((b) => b.dataset.demoRoute === route);
+    const dir = nextIdx >= 0 && nextIdx < prevIdx ? -1 : 1;
+    activeRoute = route;
+    if (nextIdx >= 0) activeIdx = nextIdx;
+
+    railSteps.forEach((b) => {
+      const on = b.dataset.demoRoute === route;
+      b.setAttribute('aria-selected', String(on));
+      if (!on) b.style.setProperty('--step-progress', '0');
+    });
+
+    if (navTimer) clearTimeout(navTimer);
+    if (!iframe || reducedMotion) {
+      postToApp({ type: 'c101-demo-nav', route });
+      if (iframeUrl) iframeUrl.textContent = `app.chinese.aulenor.com${route}`;
+      return;
+    }
+
+    const leave = dir > 0 ? 'is-leaving-down' : 'is-leaving-up';
+    const enter = dir > 0 ? 'is-entering-down' : 'is-entering-up';
+    iframe.classList.remove('is-leaving-down', 'is-leaving-up', 'is-entering-down', 'is-entering-up');
+    iframe.classList.add(leave);
+
+    navTimer = setTimeout(() => {
+      postToApp({ type: 'c101-demo-nav', route });
+      if (iframeUrl) iframeUrl.textContent = `app.chinese.aulenor.com${route}`;
+      iframe.classList.remove(leave);
+      iframe.classList.add(enter);
+      void iframe.offsetWidth;
+      requestAnimationFrame(() => iframe.classList.remove(enter));
+    }, source === 'click' ? 110 : 80);
+  }
+
+  railSteps.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      scrollLockUntil = performance.now() + 700;
+      selectLiveRoute(btn.dataset.demoRoute, 'click');
+      btn.style.setProperty('--step-progress', '1');
+      if (liveTrack && window.innerWidth > 1040 && !reducedMotion) {
+        const rect = liveTrack.getBoundingClientRect();
+        const top = window.scrollY + rect.top;
+        const scrollable = Math.max(1, liveTrack.offsetHeight - window.innerHeight);
+        window.scrollTo({ top: Math.round(top + ((idx + 0.45) / railSteps.length) * scrollable), behavior: 'smooth' });
+      }
+    });
+  });
+
+  if (liveThemeBtn) {
+    liveThemeBtn.addEventListener('click', () => {
+      liveTheme = liveTheme === 'light' ? 'dark' : 'light';
+      liveThemeBtn.textContent = liveTheme === 'dark' ? 'Switch to Light' : 'Switch to Dark';
+      liveThemeBtn.setAttribute('aria-pressed', String(liveTheme === 'dark'));
+      postToApp({ type: 'c101-demo-theme', theme: liveTheme });
+    });
+  }
+
+  /* ── 6. Scroll Choreography: Workspace Rail + Horizontal 01/05 Feature Gallery ── */
+  const hTrackWrap = document.getElementById('hgallery-scroll-track');
+  const hViewport = document.getElementById('hgallery-viewport');
+  const hTrack = document.getElementById('hgallery-track');
+  const hCount = document.getElementById('hgallery-count');
+  const hFill = document.getElementById('hgallery-fill');
+
+  let scrollTick = false;
+  const syncScrollChoreography = () => {
+    scrollTick = false;
+    if (reducedMotion || window.innerWidth <= 1040) {
+      if (hTrack) hTrack.style.transform = '';
+      return;
+    }
+
+    // A) Sync live embedded web app rail
+    if (liveTrack && railSteps.length && performance.now() >= scrollLockUntil) {
+      const r = liveTrack.getBoundingClientRect();
+      const span = liveTrack.offsetHeight - window.innerHeight;
+      if (span > 40) {
+        const prog = Math.min(0.9999, Math.max(0, -r.top / span));
+        const pos = prog * railSteps.length;
+        const idx = Math.min(railSteps.length - 1, Math.floor(pos));
+        const fill = Math.min(1, Math.max(0.12, pos - idx));
+        const target = railSteps[idx];
+        if (target) {
+          selectLiveRoute(target.dataset.demoRoute, 'scroll');
+          target.style.setProperty('--step-progress', fill.toFixed(3));
+        }
+      }
+    }
+
+    // B) Sync horizontal feature gallery
+    if (hTrackWrap && hViewport && hTrack) {
+      const r = hTrackWrap.getBoundingClientRect();
+      const span = hTrackWrap.offsetHeight - window.innerHeight;
+      if (span > 40) {
+        const prog = Math.min(1, Math.max(0, -r.top / span));
+        const maxShift = Math.max(0, hTrack.scrollWidth - hViewport.clientWidth + 24);
+        hTrack.style.transform = `translate3d(${(-prog * maxShift).toFixed(1)}px, 0, 0)`;
+        const cardNum = Math.min(5, Math.floor(prog * 5) + 1);
+        if (hCount) hCount.textContent = `0${cardNum} / 05`;
+        if (hFill) hFill.style.width = `${Math.max(16, prog * 100).toFixed(1)}%`;
+      }
+    }
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTick) {
+      scrollTick = true;
+      requestAnimationFrame(syncScrollChoreography);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', syncScrollChoreography, { passive: true });
+  syncScrollChoreography();
+
+  /* ── 7. Studio Audio Buttons across Horizontal Gallery, 4-Tone Studio & Art Gallery ── */
   document.querySelectorAll('.tone-tile').forEach((tile) => {
-    tile.addEventListener('click', () => playStudioSlug(tile.dataset.toneSlug, tile));
+    tile.addEventListener('click', () => playUrl(`${MEDIA_BASE}/syllables/${tile.dataset.toneSlug}.m4a`, tile));
   });
-
-  // 5. Art Gallery click-to-hear studio pronunciation
   document.querySelectorAll('.art-card').forEach((card) => {
-    card.addEventListener('click', () => playStudioSlug(card.dataset.artSlug, card));
+    card.addEventListener('click', () => playUrl(`${MEDIA_BASE}/syllables/${card.dataset.artSlug}.m4a`, card));
+  });
+  document.querySelectorAll('.mini-sent-btn').forEach((btn) => {
+    btn.addEventListener('click', () => playUrl(`${MEDIA_BASE}/sentences/${btn.dataset.sentId}.m4a`, btn));
   });
 
-  // 6. Interactive Reading Lens Demo
+  /* ── 8. Interactive Reading Lens Demo ── */
   const LENS_PRESETS = [
     { text: '今天下雨了，我们在家看书。', unknown: new Set(['们', '书']) },
     { text: '他中文说得很好，也很快。', unknown: new Set(['得', '快']) },
@@ -336,7 +487,7 @@
     const chars = Array.from(preset.text);
     const hanChars = chars.filter((c) => /[\u4e00-\u9fff]/.test(c));
     const unknownList = [];
-    const seenUnknown = new Set();
+    const seen = new Set();
 
     lensTextEl.innerHTML = '';
     chars.forEach((ch) => {
@@ -347,16 +498,12 @@
         return;
       }
       const isNew = lensUnknown.has(ch);
-      if (isNew && !seenUnknown.has(ch)) {
-        seenUnknown.add(ch);
-        unknownList.push(ch);
-      }
+      if (isNew && !seen.has(ch)) { seen.add(ch); unknownList.push(ch); }
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `lens-char${isNew ? ' new' : ''}`;
       btn.textContent = ch;
       btn.setAttribute('aria-pressed', String(!isNew));
-      btn.title = isNew ? `Mark ${ch} as known` : `Mark ${ch} as new`;
       btn.addEventListener('click', () => {
         if (lensUnknown.has(ch)) lensUnknown.delete(ch);
         else lensUnknown.add(ch);
@@ -379,37 +526,9 @@
     btn.addEventListener('click', () => {
       lensIndex = Number(btn.dataset.lensPreset) || 0;
       lensUnknown = new Set(LENS_PRESETS[lensIndex].unknown);
-      document.querySelectorAll('.lens-preset').forEach((b) => {
-        b.setAttribute('aria-selected', String(b === btn));
-      });
+      document.querySelectorAll('.lens-preset').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
       renderLens();
     });
   });
   renderLens();
-
-  // 7. Mobile Native Preview Tabs (#try)
-  const tabList = document.querySelector('#try [role=tablist]');
-  if (tabList) {
-    const tabs = Array.from(tabList.querySelectorAll('[role=tab]'));
-    const select = (tab, focus) => {
-      tabs.forEach((t) => {
-        const on = t === tab;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        const panel = document.getElementById(t.getAttribute('aria-controls'));
-        if (panel) panel.hidden = !on;
-      });
-      if (focus) tab.focus();
-    };
-    tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => select(tab));
-      tab.addEventListener('keydown', (e) => {
-        const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-        if (d) {
-          e.preventDefault();
-          select(tabs[(i + d + tabs.length) % tabs.length], true);
-        }
-      });
-    });
-  }
 })();
