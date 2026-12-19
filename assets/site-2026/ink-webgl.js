@@ -1,11 +1,11 @@
-/* Chinese 101 Ink & Archival Silk WebGL Shader Engine (2026-12)
- * GPU-accelerated GLSL fluid shaders crafted from Chinese 101's exact palette:
- *   Archival Paper (#FCFBF8) · Cinnabar Seal (#B4301A) · Warm Ember (#F08B62)
- *   Obsidian Lacquer (#14110D) · Misty Jade (#3E8E68) · Warm Gold (#D9A441)
+/* Chinese 101 Sunlit Silk & Morning Sky WebGL Shader Engine (2026-12)
+ * Light, cheerful, airy GPU fluid shaders built for effortless beginner clarity:
+ *   Pure Sunlit Paper (#FFFEFB) · Warm Apricot (#FFE3C8) · Cheerful Coral (#F26A4B)
+ *   Morning Sky (#D8ECFF) · Fresh Jade Mint (#D4F2E4) · Soft Honey Gold (#F9DE9B)
  * Modes:
- *   - paper-mist       : Flowing sunlit rice-paper & subtle cinnabar/jade ink wash (Hero Continuous Lesson)
- *   - obsidian-lacquer : Deep warm lacquer with smoldering cinnabar-gold aurora (Live Workspace & 4-Tone Studio)
- *   - silk-caustics    : Luminous warm parchment & amber light ribbons reacting to scroll + pointer (Feature Gallery)
+ *   - paper-mist    : Sunlit ivory with joyful coral-apricot & mint breeze (60s Lesson Hero)
+ *   - sunlit-sky    : Crisp morning sky-blue & soft peach-gold daylight glow (Live App & 4-Tone Studio)
+ *   - silk-caustics : Warm sunlit cream & honey-coral ribbons reacting to scroll (3-Beat Story & CTA)
  * IntersectionObserver-gated (zero off-screen GPU work), DPR-clamped, reduced-motion safe.
  */
 (() => {
@@ -32,14 +32,14 @@
     uniform float u_scroll;
     uniform int u_mode;
 
-    const vec3 PAPER      = vec3(0.988, 0.984, 0.973); // #FCFBF8
-    const vec3 PARCHMENT  = vec3(0.957, 0.941, 0.910); // #F4F0E8
-    const vec3 SEAL       = vec3(0.706, 0.188, 0.102); // #B4301A
-    const vec3 EMBER      = vec3(0.941, 0.545, 0.384); // #F08B62
-    const vec3 GOLD       = vec3(0.851, 0.643, 0.255); // #D9A441
-    const vec3 JADE       = vec3(0.243, 0.557, 0.408); // #3E8E68
-    const vec3 NIGHT      = vec3(0.078, 0.067, 0.051); // #14110D
-    const vec3 LACQUER    = vec3(0.145, 0.122, 0.098); // #251F19
+    const vec3 PAPER    = vec3(1.000, 0.996, 0.984); // #FFFEFB
+    const vec3 CREAM    = vec3(0.992, 0.976, 0.949); // #FDF9F2
+    const vec3 APRICOT  = vec3(1.000, 0.890, 0.784); // #FFE3C8
+    const vec3 CORAL    = vec3(0.949, 0.416, 0.294); // #F26A4B
+    const vec3 HONEY    = vec3(0.984, 0.878, 0.620); // #FBE09E
+    const vec3 SKY      = vec3(0.847, 0.925, 1.000); // #D8ECFF
+    const vec3 SKY_BASE = vec3(0.957, 0.978, 1.000); // #F4F9FF
+    const vec3 MINT     = vec3(0.824, 0.949, 0.890); // #D2F2E3
 
     float hash(vec2 p) {
       return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -73,61 +73,63 @@
       vec2 aspect = vec2(u_res.x / max(u_res.y, 1.0), 1.0);
       vec2 p = (uv - 0.5) * aspect;
       vec2 m = (u_mouse - 0.5) * aspect;
-      float t = u_time * 0.18;
+      float t = u_time * 0.16;
 
-      // Mode 0: paper-mist (Warm archival silk wash for Full-Viewport Continuous Lesson Hero)
+      // Mode 0: paper-mist (Bright sunlit paper with cheerful peach & mint daylight wash)
       if (u_mode == 0) {
-        vec2 q = vec2(fbm(p * 1.5 + vec2(t * 0.45, -t * 0.25)), fbm(p * 1.8 + vec2(-t * 0.35, t * 0.4)));
-        float w = fbm(p * 1.9 + q * 1.2 + m * 0.22);
+        vec2 q = vec2(fbm(p * 1.4 + vec2(t * 0.42, -t * 0.25)), fbm(p * 1.7 + vec2(-t * 0.32, t * 0.36)));
+        float w = fbm(p * 1.8 + q * 1.15 + m * 0.18);
 
-        vec3 col = mix(PARCHMENT, PAPER, smoothstep(0.1, 0.9, uv.y + (w - 0.5) * 0.35));
-        float sealBloom = exp(-length((uv - vec2(0.82, 0.78) - m * 0.08) * aspect) * 2.1);
-        col = mix(col, mix(PAPER, EMBER, 0.24), sealBloom * (0.45 + 0.35 * w));
+        vec3 col = mix(CREAM, PAPER, smoothstep(0.08, 0.92, uv.y + (w - 0.5) * 0.32));
+        float peachBloom = exp(-length((uv - vec2(0.84, 0.80) - m * 0.07) * aspect) * 1.9);
+        col = mix(col, APRICOT, peachBloom * (0.42 + 0.30 * w));
 
-        float jadeMist = exp(-length((uv - vec2(0.16, 0.24) + m * 0.06) * aspect) * 2.2);
-        col = mix(col, mix(PAPER, JADE, 0.15), jadeMist * (0.45 + 0.35 * w));
+        float mintBloom = exp(-length((uv - vec2(0.14, 0.22) + m * 0.06) * aspect) * 2.0);
+        col = mix(col, MINT, mintBloom * (0.38 + 0.25 * w));
 
-        float ribbon = exp(-pow((uv.y - 0.52 - (w - 0.5) * 0.32) * 5.0, 2.0));
-        col = mix(col, mix(PAPER, GOLD, 0.20), ribbon * 0.35);
+        float ribbon = exp(-pow((uv.y - 0.52 - (w - 0.5) * 0.30) * 4.8, 2.0));
+        col = mix(col, mix(PAPER, HONEY, 0.42), ribbon * 0.42);
 
         gl_FragColor = vec4(col, 1.0);
         return;
       }
 
-      // Mode 1: obsidian-lacquer (Deep lacquer with smoldering cinnabar-gold aurora)
+      // Mode 1: sunlit-sky (Airy, crisp morning sky-pearl with soft apricot & mint sunshine)
       if (u_mode == 1) {
-        vec2 q = vec2(fbm(p * 1.5 + vec2(t * 0.4, -t * 0.3)), fbm(p * 1.8 + vec2(-t * 0.35, t * 0.45)));
-        float w = fbm(p * 2.0 + q * 1.3 + m * 0.24 + vec2(0.0, u_scroll * 0.4));
+        vec2 q = vec2(fbm(p * 1.45 + vec2(t * 0.38, -t * 0.28)), fbm(p * 1.75 + vec2(-t * 0.32, t * 0.40)));
+        float w = fbm(p * 1.9 + q * 1.2 + m * 0.2 + vec2(0.0, u_scroll * 0.32));
 
-        vec3 col = mix(NIGHT, LACQUER, smoothstep(0.05, 0.95, uv.x * 0.45 + w * 0.55));
-        float aurora = exp(-pow((uv.y - 0.48 - (w - 0.5) * 0.34) * 4.0, 2.0));
-        col += SEAL * aurora * 0.34;
-        col += EMBER * pow(aurora, 2.0) * 0.22;
+        vec3 col = mix(SKY_BASE, PAPER, smoothstep(0.12, 0.95, uv.y * 0.6 + w * 0.4));
+        float skyWash = exp(-length((uv - vec2(0.18, 0.78) + m * 0.06) * aspect) * 1.75);
+        col = mix(col, SKY, skyWash * (0.48 + 0.28 * w));
 
-        float goldGlow = exp(-length((uv - vec2(0.78, 0.74) - m * 0.1) * aspect) * 2.1);
-        col += GOLD * goldGlow * 0.22;
+        float sunGlow = exp(-length((uv - vec2(0.84, 0.72) - m * 0.08) * aspect) * 1.85);
+        col = mix(col, APRICOT, sunGlow * (0.50 + 0.28 * w));
 
-        float jadeEdge = exp(-length((uv - vec2(0.18, 0.22)) * aspect) * 2.5);
-        col += JADE * jadeEdge * 0.16;
+        float mintWash = exp(-length((uv - vec2(0.55, 0.14)) * aspect) * 2.1);
+        col = mix(col, MINT, mintWash * 0.38);
 
         gl_FragColor = vec4(col, 1.0);
         return;
       }
 
-      // Mode 2: silk-caustics (Warm rice-paper & amber silk ribbons reacting to scroll)
-      vec2 q = vec2(fbm(p * 1.7 + vec2(t * 0.4, u_scroll * 0.35)), fbm(p * 2.0 - vec2(t * 0.3, -t * 0.25)));
-      float w = fbm(p * 2.2 + q * 1.25 + m * 0.2);
-      vec3 col = mix(PARCHMENT, PAPER, smoothstep(0.1, 0.95, w));
-      float silk = exp(-pow((uv.y - 0.54 - (w - 0.5) * 0.4) * 4.6, 2.0));
-      col = mix(col, mix(PAPER, EMBER, 0.28), silk * 0.42);
-      float sunCorner = exp(-length((uv - vec2(0.88, 0.85)) * aspect) * 2.0);
-      col = mix(col, mix(PAPER, GOLD, 0.26), sunCorner * 0.45);
+      // Mode 2: silk-caustics (Joyful warm sunlight & coral-honey silk ribbons)
+      vec2 q = vec2(fbm(p * 1.6 + vec2(t * 0.36, u_scroll * 0.3)), fbm(p * 1.9 - vec2(t * 0.28, -t * 0.24)));
+      float w = fbm(p * 2.0 + q * 1.2 + m * 0.18);
+      vec3 col = mix(CREAM, PAPER, smoothstep(0.1, 0.94, w));
+      float silk = exp(-pow((uv.y - 0.50 - (w - 0.5) * 0.36) * 4.2, 2.0));
+      col = mix(col, mix(APRICOT, CORAL, 0.18), silk * 0.46);
+      float sunCorner = exp(-length((uv - vec2(0.86, 0.84)) * aspect) * 1.9);
+      col = mix(col, HONEY, sunCorner * 0.34);
+      float skyCorner = exp(-length((uv - vec2(0.14, 0.20)) * aspect) * 2.0);
+      col = mix(col, SKY, skyCorner * 0.32);
       gl_FragColor = vec4(col, 1.0);
     }
   `;
 
   const MODE_MAP = {
     'paper-mist': 0,
+    'sunlit-sky': 1,
     'obsidian-lacquer': 1,
     'silk-caustics': 2,
   };
@@ -164,7 +166,7 @@
     gl.attachShader(prog, vs);
     gl.attachShader(prog, fs);
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    if (!gl.getProgramParameter(gl.LINK_STATUS)) return;
     gl.useProgram(prog);
 
     const buf = gl.createBuffer();

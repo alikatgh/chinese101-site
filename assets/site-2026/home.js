@@ -242,7 +242,7 @@
     });
 
     if (beatIdx >= BEATS.length) {
-      if (counterEl) counterEl.textContent = 'Beat 6 of 6 · Full Sentence Payoff!';
+      if (counterEl) counterEl.textContent = '6 of 6 · Sentence!';
       if (charStage) charStage.hidden = true;
       if (payoffStage) payoffStage.hidden = false;
       if (autoplay) playHeroSentence();
@@ -251,7 +251,7 @@
 
     const applyContent = () => {
       const b = BEATS[beatIdx];
-      if (counterEl) counterEl.textContent = `Beat ${beatIdx + 1} of 6 · Character ${beatIdx + 1}`;
+      if (counterEl) counterEl.textContent = `${beatIdx + 1} of 6`;
       if (kickerEl) kickerEl.textContent = b.kicker;
       if (headlineEl) headlineEl.innerHTML = b.headline;
       if (storyEl) storyEl.innerHTML = b.story;
@@ -400,11 +400,23 @@
   if (liveThemeBtn) {
     liveThemeBtn.addEventListener('click', () => {
       liveTheme = liveTheme === 'light' ? 'dark' : 'light';
-      liveThemeBtn.textContent = liveTheme === 'dark' ? 'Switch to Light' : 'Switch to Dark';
+      liveThemeBtn.textContent = liveTheme === 'dark' ? 'Light preview' : 'Dark preview';
       liveThemeBtn.setAttribute('aria-pressed', String(liveTheme === 'dark'));
       postToApp({ type: 'c101-demo-theme', theme: liveTheme });
     });
   }
+
+  /* ── 5c. Progressive "Explore Deeper" Drawer (#deeper) ── */
+  const deeperTabs = Array.from(document.querySelectorAll('[data-deeper-tab]'));
+  const deeperPanels = Array.from(document.querySelectorAll('[data-deeper-panel]'));
+  deeperTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const id = tab.dataset.deeperTab;
+      const wasOpen = tab.getAttribute('aria-selected') === 'true';
+      deeperTabs.forEach((t) => t.setAttribute('aria-selected', String(!wasOpen && t === tab)));
+      deeperPanels.forEach((p) => { p.hidden = wasOpen || p.dataset.deeperPanel !== id; });
+    });
+  });
 
   /* ── 5b. Gradual 3-Beat Visual Proof Story Controller (#showcase) ── */
   const storyTrack = document.getElementById('story-scroll-track');
