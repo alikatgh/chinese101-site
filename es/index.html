@@ -17,12 +17,12 @@
   <link rel="icon" href="/assets/app-icon.png" type="image/png">
   <link rel="preload" href="/assets/site-2026/fonts/familjen-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/site-2026/fonts/golos-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site-2026/home.css?v=20261220c">
+  <link rel="stylesheet" href="/assets/site-2026/home.css?v=20261220d">
   <script src="/language.js?v=2"></script>
   <script src="/site.js?v=3" defer></script>
-  <script src="/assets/site-2026/ink-webgl.js?v=20261220c" defer></script>
-  <script src="/assets/site-2026/home.js?v=20261220c" defer></script>
-  <script src="/assets/site-2026/seamless-nav.js?v=20261220c" defer></script>
+  <script src="/assets/site-2026/ink-webgl.js?v=20261220d" defer></script>
+  <script src="/assets/site-2026/home.js?v=20261220d" defer></script>
+  <script src="/assets/site-2026/seamless-nav.js?v=20261220d" defer></script>
 </head>
 <body class="c26">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -251,10 +251,34 @@
       <canvas class="ink-webgl" data-ink-webgl="sunlit-sky" aria-hidden="true"></canvas>
       <div class="live-app-layout">
         <div class="live-rail" role="tablist" aria-label="Vistas de la app">
-          <button type="button" class="rail-step" role="tab" data-demo-route="/today/practice" aria-selected="true"><span class="rail-step-title">Mesa de práctica</span><span class="rail-step-desc">Alterna dibujo y trazos, escribe a mano y practica recuerdo.</span></button>
-          <button type="button" class="rail-step" role="tab" data-demo-route="/stories" aria-selected="false"><span class="rail-step-title">Historias</span><span class="rail-step-desc">7 libros ordenados que reutilizan solo lo que ya aprendiste.</span></button>
-          <button type="button" class="rail-step" role="tab" data-demo-route="/lessons/01_simple_sentences" aria-selected="false"><span class="rail-step-title">Lecciones</span><span class="rail-step-desc">951 frases de estudio con resaltado karaoke en vivo.</span></button>
-          <button type="button" class="rail-step" role="tab" data-demo-route="/characters" aria-selected="false"><span class="rail-step-title">Diccionario 3.500</span><span class="rail-step-desc">Busca por pinyin, significado o 101 claves visuales sin conexión.</span></button>
+          <button type="button" class="rail-step" role="tab" data-demo-route="/today/practice" aria-selected="true">
+            <span class="rail-head"><span class="rail-num">01</span><span class="rail-step-title">Mesa de práctica</span><span class="rail-chevron" aria-hidden="true">⌄</span></span>
+            <span class="rail-body"><span class="rail-body-inner">
+              <span class="rail-step-desc">Alterna ilustraciones originales y trazos animados, escribe a mano en pantalla, escucha voces de estudio 1× / 0.7× y practica el recuerdo.</span>
+              <span class="rail-chips"><span>388+ ilustraciones</span><span>Escritura táctil</span><span>Curva tonal</span></span>
+            </span></span>
+          </button>
+          <button type="button" class="rail-step" role="tab" data-demo-route="/stories" aria-selected="false">
+            <span class="rail-head"><span class="rail-num">02</span><span class="rail-step-title">Historias (7 libros)</span><span class="rail-chevron" aria-hidden="true">⌄</span></span>
+            <span class="rail-body"><span class="rail-body-inner">
+              <span class="rail-step-desc">Capítulos cortos organizados en 7 libros progresivos. Cada frase reutiliza solo caracteres ya vistos — cero palabras misteriosas.</span>
+              <span class="rail-chips"><span>7 libros</span><span>12 cap. / página</span><span>Progreso guardado</span></span>
+            </span></span>
+          </button>
+          <button type="button" class="rail-step" role="tab" data-demo-route="/lessons/01_simple_sentences" aria-selected="false">
+            <span class="rail-head"><span class="rail-num">03</span><span class="rail-step-title">Lecciones de estudio</span><span class="rail-chevron" aria-hidden="true">⌄</span></span>
+            <span class="rail-body"><span class="rail-body-inner">
+              <span class="rail-step-desc">951 frases de estudio con resaltado karaoke carácter por carácter, desglose literal y modo lento 0.7× sin distorsión.</span>
+              <span class="rail-chips"><span>951 frases</span><span>Resaltado karaoke</span><span>Modo 0.7×</span></span>
+            </span></span>
+          </button>
+          <button type="button" class="rail-step" role="tab" data-demo-route="/characters" aria-selected="false">
+            <span class="rail-head"><span class="rail-num">04</span><span class="rail-step-title">Diccionario 3.500</span><span class="rail-chevron" aria-hidden="true">⌄</span></span>
+            <span class="rail-body"><span class="rail-body-inner">
+              <span class="rail-step-desc">Busca por pinyin, significado o 101 claves visuales. Explora familias de radicales, 125.000+ entradas y orden de trazos sin conexión.</span>
+              <span class="rail-chips"><span>3.500 caracteres</span><span>101 claves</span><span>100% offline</span></span>
+            </span></span>
+          </button>
           <div class="rail-utilities">
             <button type="button" class="rail-util-btn" id="live-theme-toggle" aria-pressed="false">Vista oscura</button>
             <a class="rail-util-btn is-seal" href="https://app.chinese.aulenor.com/today/practice" target="_blank" rel="noopener">Abrir pantalla completa ↗</a>
@@ -292,7 +316,9 @@
   </div>
 </section>
 
-<section class="section plans-band" id="plans" aria-labelledby="plans-title"><div class="wrap">
+<section class="section plans-band" id="plans" aria-labelledby="plans-title">
+  <canvas class="ink-webgl" data-ink-webgl="silk-caustics" aria-hidden="true"></canvas>
+  <div class="wrap">
   <div class="section-head reveal">
     <p class="label">Precios honestos</p>
     <h2 id="plans-title">5 meses gratis. Mejora solo si te encanta.</h2>
@@ -344,10 +370,58 @@
 </section>
 </main>
 
-<footer class="foot"><div class="wrap">
-  <a class="brand" href="/es/"><img src="/assets/app-icon.png" alt="" width="30" height="30">Chinese 101<small>© 2026 Aulenor</small></a>
-  <nav aria-label="Pie de página"><a href="https://app.chinese.aulenor.com">Web App</a><a href="/es/blog/">Blog</a><a href="/es/changelog/">Cambios</a><a href="/es/feedback/">Comentarios</a><a href="/es/support/">Ayuda</a><a href="/es/privacy/">Privacidad</a><a href="/es/terms/">Términos</a><button type="button" data-privacy-settings>Cookies</button></nav>
-  <p class="credits">Datos de componentes y trazos: <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> (<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3.0+</a>). Definiciones: <a href="https://www.mdbg.net/chinese/dictionary?page=cedict">CC-CEDICT</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Ilustraciones y audio © 2026 Aulenor. Tipografía: Familjen Grotesk &amp; Golos Text (SIL OFL 1.1).</p>
-</div></footer>
+<footer class="foot">
+  <div class="foot-ribbon" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand-col">
+        <a class="brand" href="/es/"><img src="/assets/app-icon.png" alt="" width="32" height="32">Chinese 101</a>
+        <p class="foot-tagline">Lee chino real en cinco minutos tranquilos al día — ilustraciones originales, voces de estudio y 7 libros progresivos.</p>
+        <div class="foot-badges">
+          <span class="foot-badge"><span class="dot" aria-hidden="true"></span>Web · activo</span>
+          <span class="foot-badge"><span class="dot" aria-hidden="true"></span>Android · beta</span>
+          <span class="foot-badge"><span class="dot soon" aria-hidden="true"></span>Apple · App Store</span>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Aprender</h4>
+        <ul>
+          <li><a href="#lesson-hero">Lección de 60s</a></li>
+          <li><a href="https://app.chinese.aulenor.com/today/practice">Abrir Web App ↗</a></li>
+          <li><a href="https://app.chinese.aulenor.com/stories">Historias (7 libros) ↗</a></li>
+          <li><a href="https://app.chinese.aulenor.com/characters">Diccionario 3.500 ↗</a></li>
+          <li><a href="#tones">Estudio de 4 tonos</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Producto</h4>
+        <ul>
+          <li><a href="#plans">Precios ($0 / Premium)</a></li>
+          <li><a href="/es/beta/">Beta Android (6 meses gratis)</a></li>
+          <li><a href="https://app.chinese.aulenor.com/connect/jours">Sincronizar con Jours ↗</a></li>
+          <li><a href="/es/blog/">Blog</a></li>
+          <li><a href="/es/changelog/">Registro de cambios</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Ayuda y legal</h4>
+        <ul>
+          <li><a href="/es/support/">Asistencia técnica</a></li>
+          <li><a href="/es/feedback/">Enviar comentarios</a></li>
+          <li><a href="/es/privacy/">Privacidad</a></li>
+          <li><a href="/es/terms/">Términos</a></li>
+          <li><button type="button" data-privacy-settings>Opciones de cookies</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-meta-row">
+        <span>© 2026 Aulenor · Hecho para estudiantes de todo el mundo</span>
+        <div class="langs" aria-label="Idioma"><a data-language="en" lang="en" href="/?language=en">EN</a><a data-language="es" lang="es" href="/es/" aria-current="true">ES</a><a data-language="vi" lang="vi" href="/vi/">VI</a></div>
+      </div>
+      <p class="credits">Datos de componentes y trazos: <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> (<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3.0+</a>). Definiciones: <a href="https://www.mdbg.net/chinese/dictionary?page=cedict">CC-CEDICT</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Ilustraciones y audio © 2026 Aulenor. Tipografía: Familjen Grotesk &amp; Golos Text (SIL OFL 1.1).</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

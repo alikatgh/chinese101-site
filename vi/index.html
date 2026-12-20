@@ -17,12 +17,12 @@
   <link rel="icon" href="/assets/app-icon.png" type="image/png">
   <link rel="preload" href="/assets/site-2026/fonts/familjen-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/site-2026/fonts/golos-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site-2026/home.css?v=20261220c">
+  <link rel="stylesheet" href="/assets/site-2026/home.css?v=20261220d">
   <script src="/language.js?v=2"></script>
   <script src="/site.js?v=3" defer></script>
-  <script src="/assets/site-2026/ink-webgl.js?v=20261220c" defer></script>
-  <script src="/assets/site-2026/home.js?v=20261220c" defer></script>
-  <script src="/assets/site-2026/seamless-nav.js?v=20261220c" defer></script>
+  <script src="/assets/site-2026/ink-webgl.js?v=20261220d" defer></script>
+  <script src="/assets/site-2026/home.js?v=20261220d" defer></script>
+  <script src="/assets/site-2026/seamless-nav.js?v=20261220d" defer></script>
 </head>
 <body class="c26">
 <a class="skip" href="#main">Bỏ qua đến nội dung</a>
@@ -251,10 +251,34 @@
       <canvas class="ink-webgl" data-ink-webgl="sunlit-sky" aria-hidden="true"></canvas>
       <div class="live-app-layout">
         <div class="live-rail" role="tablist" aria-label="Chuyển màn hình ứng dụng">
-          <button type="button" class="rail-step" role="tab" data-demo-route="/today/practice" aria-selected="true"><span class="rail-step-title">Bàn luyện chữ</span><span class="rail-step-desc">Chuyển tranh sang nét viết, tập viết tay và ôn gợi nhớ.</span></button>
-          <button type="button" class="rail-step" role="tab" data-demo-route="/stories" aria-selected="false"><span class="rail-step-title">Truyện đọc</span><span class="rail-step-desc">7 tập sách gọn gàng chỉ dùng các chữ bạn đã học.</span></button>
-          <button type="button" class="rail-step" role="tab" data-demo-route="/lessons/01_simple_sentences" aria-selected="false"><span class="rail-step-title">Bài học</span><span class="rail-step-desc">951 câu phòng thu có tô sáng từng chữ theo giọng đọc.</span></button>
-          <button type="button" class="rail-step" role="tab" data-demo-route="/characters" aria-selected="false"><span class="rail-step-title">Từ điển 3.500 chữ</span><span class="rail-step-desc">Tra bằng pinyin, nghĩa hoặc 101 bộ hình dùng ngoại tuyến.</span></button>
+          <button type="button" class="rail-step" role="tab" data-demo-route="/today/practice" aria-selected="true">
+            <span class="rail-head"><span class="rail-num">01</span><span class="rail-step-title">Bàn luyện chữ</span><span class="rail-chevron" aria-hidden="true">⌄</span></span>
+            <span class="rail-body"><span class="rail-body-inner">
+              <span class="rail-step-desc">Chuyển mượt giữa tranh minh họa và nét chữ động, tập viết trực tiếp trên màn hình, nghe giọng phòng thu 1× / 0.7× và tự kiểm tra nhớ.</span>
+              <span class="rail-chips"><span>388+ tranh gốc</span><span>Tập viết tay</span><span>Đường thanh điệu</span></span>
+            </span></span>
+          </button>
+          <button type="button" class="rail-step" role="tab" data-demo-route="/stories" aria-selected="false">
+            <span class="rail-head"><span class="rail-num">02</span><span class="rail-step-title">Truyện đọc (7 tập)</span><span class="rail-chevron" aria-hidden="true">⌄</span></span>
+            <span class="rail-body"><span class="rail-body-inner">
+              <span class="rail-step-desc">Các chương truyện ngắn chia gọn thành 7 tập sách. Mỗi câu chỉ ghép từ các chữ bạn đã học — không gặp từ lạ gây nản.</span>
+              <span class="rail-chips"><span>7 tập sách</span><span>12 chương / trang</span><span>Lưu tiến độ</span></span>
+            </span></span>
+          </button>
+          <button type="button" class="rail-step" role="tab" data-demo-route="/lessons/01_simple_sentences" aria-selected="false">
+            <span class="rail-head"><span class="rail-num">03</span><span class="rail-step-title">Bài học phòng thu</span><span class="rail-chevron" aria-hidden="true">⌄</span></span>
+            <span class="rail-body"><span class="rail-body-inner">
+              <span class="rail-step-desc">951 câu hội thoại thu chuẩn phòng thu có tô sáng từng chữ theo giọng đọc, tách nghĩa từng chữ và nghe chậm 0.7× rõ thanh điệu.</span>
+              <span class="rail-chips"><span>951 câu mẫu</span><span>Tô sáng karaoke</span><span>Nghe chậm 0.7×</span></span>
+            </span></span>
+          </button>
+          <button type="button" class="rail-step" role="tab" data-demo-route="/characters" aria-selected="false">
+            <span class="rail-head"><span class="rail-num">04</span><span class="rail-step-title">Từ điển 3.500 chữ</span><span class="rail-chevron" aria-hidden="true">⌄</span></span>
+            <span class="rail-body"><span class="rail-body-inner">
+              <span class="rail-step-desc">Tra nhanh bằng pinyin, nghĩa tiếng Việt/Anh hoặc 101 bộ hình. Xem trọn họ bộ thủ, hơn 125.000 mục từ và nét viết hoàn toàn ngoại tuyến.</span>
+              <span class="rail-chips"><span>3.500 chữ</span><span>101 bộ hình</span><span>100% ngoại tuyến</span></span>
+            </span></span>
+          </button>
           <div class="rail-utilities">
             <button type="button" class="rail-util-btn" id="live-theme-toggle" aria-pressed="false">Chế độ tối</button>
             <a class="rail-util-btn is-seal" href="https://app.chinese.aulenor.com/today/practice" target="_blank" rel="noopener">Mở toàn màn hình ↗</a>
@@ -292,7 +316,9 @@
   </div>
 </section>
 
-<section class="section plans-band" id="plans" aria-labelledby="plans-title"><div class="wrap">
+<section class="section plans-band" id="plans" aria-labelledby="plans-title">
+  <canvas class="ink-webgl" data-ink-webgl="silk-caustics" aria-hidden="true"></canvas>
+  <div class="wrap">
   <div class="section-head reveal">
     <p class="label">Gói học minh bạch</p>
     <h2 id="plans-title">Miễn phí 5 tháng. Chỉ nâng cấp khi bạn thật sự thích.</h2>
@@ -344,10 +370,58 @@
 </section>
 </main>
 
-<footer class="foot"><div class="wrap">
-  <a class="brand" href="/vi/"><img src="/assets/app-icon.png" alt="" width="30" height="30">Chinese 101<small>© 2026 Aulenor</small></a>
-  <nav aria-label="Chân trang"><a href="https://app.chinese.aulenor.com">Web App</a><a href="/blog/">Blog</a><a href="/changelog/">Cập nhật</a><a href="/feedback/">Góp ý</a><a href="/vi/learn/">Bài học mở đầu</a><a href="/vi/support/">Hỗ trợ</a><a href="/vi/privacy/">Quyền riêng tư</a><a href="/vi/terms/">Điều khoản</a><button type="button" data-privacy-settings>Cookie</button></nav>
-  <p class="credits">Dữ liệu nét chữ: <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> (<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3.0+</a>). Từ điển: <a href="https://www.mdbg.net/chinese/dictionary?page=cedict">CC-CEDICT</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Tranh minh họa &amp; âm thanh © 2026 Aulenor. Phông chữ: Familjen Grotesk &amp; Golos Text (SIL OFL 1.1).</p>
-</div></footer>
+<footer class="foot">
+  <div class="foot-ribbon" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand-col">
+        <a class="brand" href="/vi/"><img src="/assets/app-icon.png" alt="" width="32" height="32">Chinese 101</a>
+        <p class="foot-tagline">Đọc tiếng Trung thật chỉ trong 5 phút nhẹ nhàng mỗi ngày — tranh ghi nhớ gốc, giọng phòng thu và 7 tập truyện.</p>
+        <div class="foot-badges">
+          <span class="foot-badge"><span class="dot" aria-hidden="true"></span>Web · trực tiếp</span>
+          <span class="foot-badge"><span class="dot" aria-hidden="true"></span>Android · beta</span>
+          <span class="foot-badge"><span class="dot soon" aria-hidden="true"></span>Apple · App Store</span>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Học tập</h4>
+        <ul>
+          <li><a href="#lesson-hero">Bài học 60 giây</a></li>
+          <li><a href="https://app.chinese.aulenor.com/today/practice">Mở ứng dụng Web ↗</a></li>
+          <li><a href="https://app.chinese.aulenor.com/stories">Truyện đọc (7 tập) ↗</a></li>
+          <li><a href="/vi/learn/">Bài học nhập môn</a></li>
+          <li><a href="#tones">4 thanh điệu</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Sản phẩm</h4>
+        <ul>
+          <li><a href="#plans">Gói học ($0 / Premium)</a></li>
+          <li><a href="/vi/beta/">Thử nghiệm Android (6 tháng free)</a></li>
+          <li><a href="https://app.chinese.aulenor.com/connect/jours">Đồng bộ Jours ↗</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/changelog/">Lịch sử cập nhật</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Hỗ trợ &amp; pháp lý</h4>
+        <ul>
+          <li><a href="/vi/support/">Hỗ trợ</a></li>
+          <li><a href="/feedback/">Gửi góp ý</a></li>
+          <li><a href="/vi/privacy/">Quyền riêng tư</a></li>
+          <li><a href="/vi/terms/">Điều khoản</a></li>
+          <li><button type="button" data-privacy-settings>Tùy chọn cookie</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-meta-row">
+        <span>© 2026 Aulenor · Dành cho người học tiếng Trung toàn cầu</span>
+        <div class="langs" aria-label="Ngôn ngữ"><a data-language="en" lang="en" href="/?language=en">EN</a><a data-language="es" lang="es" href="/es/">ES</a><a data-language="vi" lang="vi" href="/vi/" aria-current="true">VI</a></div>
+      </div>
+      <p class="credits">Dữ liệu nét chữ: <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> (<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3.0+</a>). Từ điển: <a href="https://www.mdbg.net/chinese/dictionary?page=cedict">CC-CEDICT</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Tranh minh họa &amp; âm thanh © 2026 Aulenor. Phông chữ: Familjen Grotesk &amp; Golos Text (SIL OFL 1.1).</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

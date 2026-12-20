@@ -19,13 +19,13 @@
   <link rel="icon" href="/assets/app-icon.png" type="image/png">
   <link rel="preload" href="/assets/site-2026/fonts/familjen-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/site-2026/fonts/golos-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site-2026/home.css?v=20261220c">
+  <link rel="stylesheet" href="/assets/site-2026/home.css?v=20261220d">
   <script src="/language.js?v=2"></script>
   <script src="/site.js?v=3" defer></script>
-  <script src="/assets/site-2026/ink-webgl.js?v=20261220c" defer></script>
-  <script src="/assets/site-2026/home.js?v=20261220c" defer></script>
+  <script src="/assets/site-2026/ink-webgl.js?v=20261220d" defer></script>
+  <script src="/assets/site-2026/home.js?v=20261220d" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chinese 101","applicationCategory":"EducationalApplication","operatingSystem":"Web, Android, iOS, macOS","url":"https://chinese.aulenor.com/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Learn 3,500 Chinese characters through original visual mnemonics, radical breakdowns, studio Mandarin pronunciation, stroke calligraphy, and calm daily recall.","publisher":{"@type":"Organization","name":"Aulenor","url":"https://aulenor.com/"}}</script>
-  <script src="/assets/site-2026/seamless-nav.js?v=20261220c" defer></script>
+  <script src="/assets/site-2026/seamless-nav.js?v=20261220d" defer></script>
 </head>
 <body class="c26">
 <a class="skip" href="#main">Skip to content</a>
@@ -286,20 +286,32 @@
       <div class="live-app-layout">
         <div class="live-rail" role="tablist" aria-label="Switch live app view">
           <button type="button" class="rail-step" role="tab" data-demo-route="/today/practice" aria-selected="true">
-            <span class="rail-step-title">Practice Desk</span>
-            <span class="rail-step-desc">Morph pictures into strokes, draw inline, and test recall.</span>
+            <span class="rail-head"><span class="rail-num">01</span><span class="rail-step-title">Practice Desk</span><span class="rail-chevron" aria-hidden="true">⌄</span></span>
+            <span class="rail-body"><span class="rail-body-inner">
+              <span class="rail-step-desc">Morph original illustrations behind animated strokes, trace inline with your finger or mouse, hear 1× / 0.7× studio voices, and test blind recall.</span>
+              <span class="rail-chips"><span>388+ artworks</span><span>Inline writing</span><span>Chao tone curve</span></span>
+            </span></span>
           </button>
           <button type="button" class="rail-step" role="tab" data-demo-route="/stories" aria-selected="false">
-            <span class="rail-step-title">Stories</span>
-            <span class="rail-step-desc">Read short chapters using only characters you know.</span>
+            <span class="rail-head"><span class="rail-num">02</span><span class="rail-step-title">Stories (7 Books)</span><span class="rail-chevron" aria-hidden="true">⌄</span></span>
+            <span class="rail-body"><span class="rail-body-inner">
+              <span class="rail-step-desc">Read real short chapters organized into 7 progressive books. Every sentence reuses only characters already taught — zero frustrating mystery words.</span>
+              <span class="rail-chips"><span>7 structured books</span><span>12 chapters / page</span><span>Saved progress</span></span>
+            </span></span>
           </button>
           <button type="button" class="rail-step" role="tab" data-demo-route="/lessons/01_simple_sentences" aria-selected="false">
-            <span class="rail-step-title">Lessons</span>
-            <span class="rail-step-desc">951 studio sentences with live karaoke highlight.</span>
+            <span class="rail-head"><span class="rail-num">03</span><span class="rail-step-title">Studio Lessons</span><span class="rail-chevron" aria-hidden="true">⌄</span></span>
+            <span class="rail-body"><span class="rail-body-inner">
+              <span class="rail-step-desc">951 studio-mastered contextual sentences with live character-by-character karaoke highlight, literal breakdowns, and pitch-preserved 0.7× slow playback.</span>
+              <span class="rail-chips"><span>951 sentences</span><span>Karaoke glow</span><span>0.7× slow mode</span></span>
+            </span></span>
           </button>
           <button type="button" class="rail-step" role="tab" data-demo-route="/characters" aria-selected="false">
-            <span class="rail-step-title">3,500-Char Dictionary</span>
-            <span class="rail-step-desc">Search by pinyin, English, or 101 visual shapes offline.</span>
+            <span class="rail-head"><span class="rail-num">04</span><span class="rail-step-title">3,500-Char Dictionary</span><span class="rail-chevron" aria-hidden="true">⌄</span></span>
+            <span class="rail-body"><span class="rail-body-inner">
+              <span class="rail-step-desc">Look up any character by pinyin, English, or 101 visual shape keys. Inspect full component families, 125,000+ dictionary definitions, and strokes offline.</span>
+              <span class="rail-chips"><span>3,500 characters</span><span>101 shape keys</span><span>100% offline</span></span>
+            </span></span>
           </button>
 
           <div class="rail-utilities">
@@ -483,7 +495,9 @@
 <!-- ═══════════════════════════════════════════════════════════════════════
      6. SIMPLE HONEST PRICING + BRIGHT CHEERFUL FINAL CTA
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="section plans-band" id="plans" aria-labelledby="plans-title"><div class="wrap">
+<section class="section plans-band" id="plans" aria-labelledby="plans-title">
+  <canvas class="ink-webgl" data-ink-webgl="silk-caustics" aria-hidden="true"></canvas>
+  <div class="wrap">
   <div class="section-head reveal">
     <p class="label">Simple pricing</p>
     <h2 id="plans-title">5 months free. Upgrade only if you love it.</h2>
@@ -540,10 +554,58 @@
 </section>
 </main>
 
-<footer class="foot"><div class="wrap">
-  <a class="brand" href="/"><img src="/assets/app-icon.png" alt="" width="30" height="30">Chinese 101<small>© 2026 Aulenor</small></a>
-  <nav aria-label="Footer"><a href="https://app.chinese.aulenor.com">Web App</a><a href="/blog/">Blog</a><a href="/changelog/">Changelog</a><a href="/feedback/">Feedback</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><button type="button" data-privacy-settings>Cookie choices</button></nav>
-  <p class="credits">Component &amp; stroke data: <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> (<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3.0+</a>) and Arphic PL stroke graphics (<a href="/licenses/ARPHIC-LICENSE.txt">licence</a>). Dictionary definitions: <a href="https://www.mdbg.net/chinese/dictionary?page=cedict">CC-CEDICT</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Original editorial illustrations &amp; Mandarin studio audio © 2026 Aulenor. Type: Familjen Grotesk &amp; Golos Text (SIL OFL 1.1).</p>
-</div></footer>
+<footer class="foot">
+  <div class="foot-ribbon" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand-col">
+        <a class="brand" href="/"><img src="/assets/app-icon.png" alt="" width="32" height="32">Chinese 101</a>
+        <p class="foot-tagline">Read real Chinese in five calm minutes a day — original illustrations, studio tones, and 7 progressive books.</p>
+        <div class="foot-badges">
+          <span class="foot-badge"><span class="dot" aria-hidden="true"></span>Web · live</span>
+          <span class="foot-badge"><span class="dot" aria-hidden="true"></span>Android · beta</span>
+          <span class="foot-badge"><span class="dot soon" aria-hidden="true"></span>Apple · App Store</span>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="#lesson-hero">60-Second Lesson</a></li>
+          <li><a href="https://app.chinese.aulenor.com/today/practice">Open Practice Desk ↗</a></li>
+          <li><a href="https://app.chinese.aulenor.com/stories">Stories (7 Books) ↗</a></li>
+          <li><a href="https://app.chinese.aulenor.com/characters">3,500-Char Dictionary ↗</a></li>
+          <li><a href="#tones">4-Tone Studio</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#plans">Pricing ($0 / Premium)</a></li>
+          <li><a href="/beta/">Android Beta (6 mo free)</a></li>
+          <li><a href="https://app.chinese.aulenor.com/connect/jours">Sync with Jours ↗</a></li>
+          <li><a href="/blog/">Blog &amp; Case Studies</a></li>
+          <li><a href="/changelog/">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Support &amp; Legal</h4>
+        <ul>
+          <li><a href="/support/">Help &amp; Support</a></li>
+          <li><a href="/feedback/">Send Feedback</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><button type="button" data-privacy-settings>Cookie choices</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-meta-row">
+        <span>© 2026 Aulenor · Made for learners worldwide</span>
+        <div class="langs" aria-label="Footer language"><a data-language="en" lang="en" href="/?language=en" aria-current="true">EN</a><a data-language="es" lang="es" href="/es/">ES</a><a data-language="vi" lang="vi" href="/vi/">VI</a></div>
+      </div>
+      <p class="credits">Component &amp; stroke data: <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a> (<a href="https://www.gnu.org/licenses/lgpl-3.0.html">LGPL 3.0+</a>) and Arphic PL stroke graphics (<a href="/licenses/ARPHIC-LICENSE.txt">licence</a>). Dictionary definitions: <a href="https://www.mdbg.net/chinese/dictionary?page=cedict">CC-CEDICT</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Original editorial illustrations &amp; Mandarin studio audio © 2026 Aulenor. Type: Familjen Grotesk &amp; Golos Text (SIL OFL 1.1).</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
