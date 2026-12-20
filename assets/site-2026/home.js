@@ -7,6 +7,7 @@
   'use strict';
 
   const MEDIA_BASE = 'https://app.chinese.aulenor.com/data/media';
+  const PAGE_LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ── 1. Sticky Top Nav Solid State + Mobile Drawer ── */
@@ -127,58 +128,30 @@
   }
 
   /* ── 4. ACT I: Continuous 6-Beat Interactive Lesson (今 → 天 → 下 → 雨 → 了 → 今天下雨了) ── */
-  const BEATS = [
-    {
-      han: '今', py: 'jīn', slug: 'jin1', toneName: '1st · high',
-      path: 'M 5 6 L 61 6',
-      art: `${MEDIA_BASE}/art/4eca.webp`,
-      kicker: '60 seconds · prove Chinese clicks',
-      headline: 'One glance. One voice.<br><em>Instant memory.</em>',
-      story: 'An hourglass under a roof — <strong>now / today</strong>.',
-      parts: [['今', 'now']],
-      nextLabel: 'Next: 天 (sky) →',
-    },
-    {
-      han: '天', py: 'tiān', slug: 'tian1', toneName: '1st · high',
-      path: 'M 5 6 L 61 6',
-      art: `${MEDIA_BASE}/art/5929.webp`,
-      kicker: '2 of 5 · two shapes snap together',
-      headline: 'One line above big.<br><em>That’s the sky.</em>',
-      story: 'Big (<strong>大</strong>) under the horizon (<strong>一</strong>). Together: <strong>今天 = today</strong>.',
-      parts: [['一', 'one'], ['大', 'big']],
-      nextLabel: 'Next: 下 (fall) →',
-    },
-    {
-      han: '下', py: 'xià', slug: 'xia4', toneName: '4th · falling',
-      path: 'M 5 6 Q 32 11 61 21',
-      art: `${MEDIA_BASE}/art/4e0b.webp`,
-      kicker: '3 of 5 · pure visual direction',
-      headline: 'Below the bar.<br><em>Down, falling.</em>',
-      story: 'A mark pointing beneath the line — <strong>down / fall</strong>.',
-      parts: [['一', 'bar'], ['卜', 'below']],
-      nextLabel: 'Next: 雨 (rain) →',
-    },
-    {
-      han: '雨', py: 'yǔ', slug: 'yu3', toneName: '3rd · dipping',
-      path: 'M 5 15 Q 22 23 36 21 T 61 9',
-      art: `${MEDIA_BASE}/art/96e8.webp`,
-      kicker: '4 of 5 · picture IS the character',
-      headline: 'Look closely.<br><em>You see the rain.</em>',
-      story: 'Four raindrops falling from a cloud. Together: <strong>下雨 = raining</strong>.',
-      parts: [['雨', 'rain']],
-      nextLabel: 'Final piece: 了 (done) →',
-    },
-    {
-      han: '了', py: 'le', slug: 'le5', toneName: 'Neutral',
-      path: 'M 5 13 L 61 14',
-      art: `${MEDIA_BASE}/art/4e86.webp`,
-      kicker: '5 of 5 · completes the sentence',
-      headline: 'Turn the page.<br><em>It happened.</em>',
-      story: 'One simple mark showing something already happened.',
-      parts: [['了', 'done']],
-      nextLabel: 'Read the full sentence →',
-    },
-  ];
+  const BEATS_BY_LANG = {
+    en: [
+      { han: '今', py: 'jīn', slug: 'jin1', toneName: '1st · high', path: 'M 5 6 L 61 6', art: `${MEDIA_BASE}/art/4eca.webp`, kicker: '60 seconds · prove Chinese clicks', headline: 'One glance. One voice.<br><em>Instant memory.</em>', story: 'An hourglass under a roof — <strong>now / today</strong>.', parts: [['今', 'now']], nextLabel: 'Next: 天 (sky) →' },
+      { han: '天', py: 'tiān', slug: 'tian1', toneName: '1st · high', path: 'M 5 6 L 61 6', art: `${MEDIA_BASE}/art/5929.webp`, kicker: '2 of 5 · two shapes snap together', headline: 'One line above big.<br><em>That’s the sky.</em>', story: 'Big (<strong>大</strong>) under the horizon (<strong>一</strong>). Together: <strong>今天 = today</strong>.', parts: [['一', 'one'], ['大', 'big']], nextLabel: 'Next: 下 (fall) →' },
+      { han: '下', py: 'xià', slug: 'xia4', toneName: '4th · falling', path: 'M 5 6 Q 32 11 61 21', art: `${MEDIA_BASE}/art/4e0b.webp`, kicker: '3 of 5 · pure visual direction', headline: 'Below the bar.<br><em>Down, falling.</em>', story: 'A mark pointing beneath the line — <strong>down / fall</strong>.', parts: [['一', 'bar'], ['卜', 'below']], nextLabel: 'Next: 雨 (rain) →' },
+      { han: '雨', py: 'yǔ', slug: 'yu3', toneName: '3rd · dipping', path: 'M 5 15 Q 22 23 36 21 T 61 9', art: `${MEDIA_BASE}/art/96e8.webp`, kicker: '4 of 5 · picture IS the character', headline: 'Look closely.<br><em>You see the rain.</em>', story: 'Four raindrops falling from a cloud. Together: <strong>下雨 = raining</strong>.', parts: [['雨', 'rain']], nextLabel: 'Final piece: 了 (done) →' },
+      { han: '了', py: 'le', slug: 'le5', toneName: 'Neutral', path: 'M 5 13 L 61 14', art: `${MEDIA_BASE}/art/4e86.webp`, kicker: '5 of 5 · completes the sentence', headline: 'Turn the page.<br><em>It happened.</em>', story: 'One simple mark showing something already happened.', parts: [['了', 'done']], nextLabel: 'Read the full sentence →' },
+    ],
+    es: [
+      { han: '今', py: 'jīn', slug: 'jin1', toneName: '1.º · alto', path: 'M 5 6 L 61 6', art: `${MEDIA_BASE}/art/4eca.webp`, kicker: '60 segundos · comprueba que el chino encaja', headline: 'Un vistazo. Una voz.<br><em>Memoria inmediata.</em>', story: 'Un reloj de arena bajo un techo — <strong>ahora / hoy</strong>.', parts: [['今', 'ahora']], nextLabel: 'Siguiente: 天 (cielo) →' },
+      { han: '天', py: 'tiān', slug: 'tian1', toneName: '1.º · alto', path: 'M 5 6 L 61 6', art: `${MEDIA_BASE}/art/5929.webp`, kicker: '2 de 5 · dos formas encajan', headline: 'Una línea sobre grande.<br><em>Eso es el cielo.</em>', story: 'Grande (<strong>大</strong>) bajo el horizonte (<strong>一</strong>). Juntos: <strong>今天 = hoy</strong>.', parts: [['一', 'uno'], ['大', 'grande']], nextLabel: 'Siguiente: 下 (caer) →' },
+      { han: '下', py: 'xià', slug: 'xia4', toneName: '4.º · descendente', path: 'M 5 6 Q 32 11 61 21', art: `${MEDIA_BASE}/art/4e0b.webp`, kicker: '3 de 5 · dirección visual', headline: 'Debajo de la barra.<br><em>Abajo, caer.</em>', story: 'Una señal debajo de la línea — <strong>abajo / caer</strong>.', parts: [['一', 'barra'], ['卜', 'abajo']], nextLabel: 'Siguiente: 雨 (lluvia) →' },
+      { han: '雨', py: 'yǔ', slug: 'yu3', toneName: '3.º · ascendente', path: 'M 5 15 Q 22 23 36 21 T 61 9', art: `${MEDIA_BASE}/art/96e8.webp`, kicker: '4 de 5 · el dibujo ES el carácter', headline: 'Mira de cerca.<br><em>Ves la lluvia.</em>', story: 'Cuatro gotas cayendo de una nube. Juntos: <strong>下雨 = llover</strong>.', parts: [['雨', 'lluvia']], nextLabel: 'Última pieza: 了 (hecho) →' },
+      { han: '了', py: 'le', slug: 'le5', toneName: 'Neutro', path: 'M 5 13 L 61 14', art: `${MEDIA_BASE}/art/4e86.webp`, kicker: '5 de 5 · cierra la frase', headline: 'Pasa la página.<br><em>Ya ocurrió.</em>', story: 'Una marca simple que indica que algo ya sucedió.', parts: [['了', 'hecho']], nextLabel: 'Leer la frase completa →' },
+    ],
+    vi: [
+      { han: '今', py: 'jīn', slug: 'jin1', toneName: 'Thanh 1 · cao', path: 'M 5 6 L 61 6', art: `${MEDIA_BASE}/art/4eca.webp`, kicker: '60 giây · thử xem chữ Hán dễ nhớ thế nào', headline: 'Một ánh nhìn. Một giọng đọc.<br><em>Nhớ ngay tức thì.</em>', story: 'Đồng hồ cát dưới mái nhà — <strong>hiện tại / hôm nay</strong>.', parts: [['今', 'nay']], nextLabel: 'Tiếp: 天 (trời) →' },
+      { han: '天', py: 'tiān', slug: 'tian1', toneName: 'Thanh 1 · cao', path: 'M 5 6 L 61 6', art: `${MEDIA_BASE}/art/5929.webp`, kicker: '2 / 5 · hai nét ghép lại', headline: 'Một nét trên chữ lớn.<br><em>Đó là bầu trời.</em>', story: 'Chữ lớn (<strong>大</strong>) dưới đường chân trời (<strong>一</strong>). Ghép lại: <strong>今天 = hôm nay</strong>.', parts: [['一', 'một'], ['大', 'lớn']], nextLabel: 'Tiếp: 下 (xuống) →' },
+      { han: '下', py: 'xià', slug: 'xia4', toneName: 'Thanh 4 · đi xuống', path: 'M 5 6 Q 32 11 61 21', art: `${MEDIA_BASE}/art/4e0b.webp`, kicker: '3 / 5 · hình chỉ hướng', headline: 'Nằm dưới thanh ngang.<br><em>Xuống, rơi xuống.</em>', story: 'Dấu chỉ nằm bên dưới nét ngang — <strong>xuống / rơi</strong>.', parts: [['一', 'ngang'], ['卜', 'dưới']], nextLabel: 'Tiếp: 雨 (mưa) →' },
+      { han: '雨', py: 'yǔ', slug: 'yu3', toneName: 'Thanh 3 · xuống lên', path: 'M 5 15 Q 22 23 36 21 T 61 9', art: `${MEDIA_BASE}/art/96e8.webp`, kicker: '4 / 5 · hình chính là chữ', headline: 'Nhìn kỹ xem.<br><em>Bạn thấy cơn mưa.</em>', story: 'Bốn giọt mưa rơi từ đám mây. Ghép lại: <strong>下雨 = trời mưa</strong>.', parts: [['雨', 'mưa']], nextLabel: 'Chữ cuối: 了 (rồi) →' },
+      { han: '了', py: 'le', slug: 'le5', toneName: 'Thanh nhẹ', path: 'M 5 13 L 61 14', art: `${MEDIA_BASE}/art/4e86.webp`, kicker: '5 / 5 · hoàn chỉnh cả câu', headline: 'Sang trang mới.<br><em>Việc đã xảy ra.</em>', story: 'Một nét gọn báo hiệu hành động đã diễn ra.', parts: [['了', 'rồi']], nextLabel: 'Đọc trọn câu tiếng Trung →' },
+    ],
+  };
+  const BEATS = BEATS_BY_LANG[PAGE_LANG] || BEATS_BY_LANG.en;
 
   let beatIdx = 0;
   let maxUnlocked = 0;
