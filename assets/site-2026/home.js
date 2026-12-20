@@ -7,17 +7,27 @@
   'use strict';
 
   const MEDIA_BASE = 'https://app.chinese.aulenor.com/data/media';
-  const PAGE_LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let activeCleanup = null;
+  let getStateFn = () => ({});
+
+  function mountHome(saved) {
+    if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+    const PAGE_LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+    const ac = new AbortController();
+    const { signal } = ac;
+    const observers = [];
 
   /* ── 1. Sticky Top Nav Solid State + Mobile Drawer ── */
   const topNav = document.querySelector('#top-nav') || document.querySelector('.top');
   const heroSentinel = document.querySelector('#hero-sentinel');
   if (topNav && heroSentinel && 'IntersectionObserver' in window) {
-    new IntersectionObserver(
+    const navIO = new IntersectionObserver(
       (entries) => topNav.classList.toggle('is-solid', !entries[0].isIntersecting),
       { threshold: 0.08 }
-    ).observe(heroSentinel);
+    );
+    navIO.observe(heroSentinel);
+    observers.push(navIO);
   }
   const menuBtn = document.querySelector('.menu-btn');
   if (topNav && menuBtn) {
@@ -25,11 +35,11 @@
       const open = !topNav.classList.contains('open');
       topNav.classList.toggle('open', open);
       menuBtn.setAttribute('aria-expanded', String(open));
-    });
+    }, { signal });
     topNav.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => {
       topNav.classList.remove('open');
       menuBtn.setAttribute('aria-expanded', 'false');
-    }));
+    }, { signal }));
   }
 
   /* ── 2. Scroll Reveals (Manifesto Chips, Strikethroughs, Sections) ── */
@@ -48,6 +58,7 @@
       },
       { threshold: 0.14 }
     );
+    observers.push(revIO);
     revealTargets.forEach((el) => revIO.observe(el));
   }
 
@@ -493,8 +504,8 @@
       scrollTick = true;
       requestAnimationFrame(syncScrollChoreography);
     }
-  }, { passive: true });
-  window.addEventListener('resize', syncScrollChoreography, { passive: true });
+  }, { passive: true, signal });
+  window.addEventListener('resize', syncScrollChoreography, { passive: true, signal });
   syncScrollChoreography();
 
   /* ── 7. Studio Audio Buttons across 3-Beat Story, Horizontal Gallery, 4-Tone Studio & Art Gallery ── */
@@ -569,7 +580,28 @@
       lensUnknown = new Set(LENS_PRESETS[lensIndex].unknown);
       document.querySelectorAll('.lens-preset').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
       renderLens();
-    });
+    }, { signal });
   });
   renderLens();
+
+  if (saved) {
+    if (typeof saved.rate === 'number' && saved.rate !== rate) { rate = saved.rate; syncRateButtons(); }
+    if (typeof saved.beatIdx === 'number' && saved.beatIdx > 0 && charStage) setBeat(saved.beatIdx, false);
+    if (typeof saved.storyBeat === 'number' && saved.storyBeat > 0) setStoryBeat(saved.storyBeat);
+  }
+
+  getStateFn = () => ({ beatIdx, storyBeat: activeStoryBeat, rate });
+  activeCleanup = () => {
+    stopAudio();
+    if (navTimer) clearTimeout(navTimer);
+    observers.forEach((o) => o.disconnect());
+    ac.abort();
+  };
+  }
+
+  window.__c101MountHome = mountHome;
+  window.__c101UnmountHome = () => { if (activeCleanup) { activeCleanup(); activeCleanup = null; } };
+  window.__c101GetHomeState = () => getStateFn();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => mountHome());
+  else mountHome();
 })();

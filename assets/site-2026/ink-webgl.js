@@ -176,12 +176,15 @@
     let tmy = 0.5;
     const start = performance.now();
 
+    const ac = new AbortController();
+    const { signal } = ac;
+
     canvas.addEventListener('webglcontextlost', (e) => {
       e.preventDefault();
       lost = true;
       canvas.classList.remove('is-ready');
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    });
+    }, { signal });
 
     const host = canvas.parentElement;
     if (host) {
@@ -191,7 +194,7 @@
           tmx = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
           tmy = Math.max(0, Math.min(1, 1 - (e.clientY - r.top) / r.height));
         }
-      }, { passive: true });
+      }, { passive: true, signal });
     }
 
     function draw(now) {
@@ -242,11 +245,30 @@
     }, { rootMargin: '140px 0px' });
     io.observe(canvas);
     requestAnimationFrame(draw);
+
+    return () => {
+      lost = true;
+      io.disconnect();
+      ac.abort();
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    };
   }
 
-  function init() {
-    document.querySelectorAll('canvas[data-ink-webgl]').forEach(mount);
+  let teardownAll = null;
+
+  function mountAll() {
+    if (teardownAll) { teardownAll(); teardownAll = null; }
+    const canvases = Array.from(document.querySelectorAll('canvas[data-ink-webgl]'));
+    if (!canvases.length) return;
+    const cleanups = [];
+    canvases.forEach((c) => {
+      const stop = mount(c);
+      if (stop) cleanups.push(stop);
+    });
+    teardownAll = () => { cleanups.forEach((fn) => fn()); };
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+
+  window.__c101MountWebGL = mountAll;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAll);
+  else mountAll();
 })();
